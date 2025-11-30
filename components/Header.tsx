@@ -10,12 +10,16 @@ export default function Header() {
         <div className="flex items-center justify-between">
           
           {/* Logo à gauche */}
-          <Link href="/" className="text-2xl font-bold hover:opacity-80 transition">
-            <span className="text-red-500">MMA</span> & <span className="text-blue-500">BJJ</span> Blog
-          </Link>
+         <Link href="/" className="text-2xl font-bold hover:opacity-80 transition">
+  <span className="text-red-500">Athletic</span> <span className="text-blue-500">Fight Sport</span>
+</Link>
+
           
           {/* Menu à droite */}
           <div className="flex gap-6">
+            <Link href="/actualites" className="text-gray-300 hover:text-yellow-500 transition">
+               Actualités
+            </Link>
             <Link href="/mma" className="text-gray-300 hover:text-red-500 transition">
               MMA
             </Link>

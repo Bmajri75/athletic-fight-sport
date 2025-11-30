@@ -12,8 +12,9 @@ export default function Footer() {
           {/* Colonne 1 : À propos */}
           <div>
             <h3 className="text-xl font-bold mb-4">
-              <span className="text-red-500">MMA</span> & <span className="text-blue-500">BJJ</span> Blog
-            </h3>
+  <span className="text-red-500">Athletic</span> <span className="text-blue-500">Fight Sport</span>
+</h3>
+
             <p className="text-gray-400 text-sm">
               Votre source d&apos;information pour progresser en MMA et BJJ. 
               Techniques, actualités et conseils.

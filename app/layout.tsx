@@ -7,10 +7,11 @@ import Footer from '@/components/Footer'
 
 const inter = Inter({ subsets: ['latin'] })
 
-export const metadata: Metadata = {
-  title: 'MMA & BJJ Blog - Techniques et Actualités',
-  description: 'Blog spécialisé en MMA, Muay Thai et Jiu-Jitsu Brésilien. Techniques, actualités et conseils pour progresser.',
+export const meta : Metadata = {
+  title: 'Athletic Fight Sport - Techniques et Actualités',
+  description: 'Site d’entraînement en sports de combat. Techniques, actualités et conseils pour progresser.',
 }
+
 
 export default function RootLayout({
   children,

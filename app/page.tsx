@@ -4,11 +4,11 @@ export default function HomePage() {
     <div className="flex items-center justify-center py-20">
       <div className="text-center px-6 max-w-4xl">
         <h1 className="text-5xl md:text-6xl font-bold mb-6">
-          Mon Blog <span className="text-red-500">MMA</span> & <span className="text-blue-500">BJJ</span>
+          <span className="text-red-500">Athletic</span> <span className="text-blue-500">Fight Sport</span>
         </h1>
         
         <p className="text-xl text-gray-400 mb-6">
-          Bienvenue sur mon blog de sports de combat ! 🥊
+          Bienvenue sur Athletic Fight Sport ! 🥊
         </p>
         
         <p className="text-gray-500 mb-8 max-w-2xl mx-auto">

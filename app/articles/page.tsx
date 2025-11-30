@@ -2,15 +2,12 @@
 import { supabase } from '@/lib/supabase/client'
 
 export default async function ArticlesPage() {
-  // Récupère les articles publiés
-  const { data: articles, error } = await supabase
+  const {data : articles, error } = await supabase
     .from('articles')
     .select('*')
     .eq('published', true)
     .order('created_at', { ascending: false })
 
-    // Ajoute ce log pour voir ce qui revient
-  console.log('Supabase response:', { articles, error })
   if (error) {
     return (
       <div className="container mx-auto px-6 py-20">
@@ -18,6 +15,7 @@ export default async function ArticlesPage() {
       </div>
     )
   }
+
   return (
     <div className="container mx-auto px-6 py-20">
       <h1 className="text-4xl font-bold mb-12">Articles MMA & BJJ</h1>
@@ -28,11 +26,7 @@ export default async function ArticlesPage() {
               <h2 className="text-xl font-bold mb-3">{article.title}</h2>
               <p className="text-gray-400 text-sm mb-4">{article.excerpt}</p>
               <div className="flex justify-between items-center">
-                <span className={`text-sm font-semibold ${
-                  article.category === 'mma' ? 'text-red-500' : 'text-blue-500'
-                }`}>
-                  {article.category.toUpperCase()}
-                </span>
+                <span className="text-red-500 text-sm font-semibold">MMA</span>
                 <span className="text-gray-500 text-xs">
                   {new Date(article.created_at).toLocaleDateString('fr-FR')}
                 </span>
@@ -42,6 +36,5 @@ export default async function ArticlesPage() {
         ))}
       </div>
     </div>
-  )}
-
-  // erreur sur supabase a corriger plus tard
+  )
+}
