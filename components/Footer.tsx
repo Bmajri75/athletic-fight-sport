@@ -28,6 +28,11 @@ export default function Footer({ locale, t }: { locale: Locale; t: Messages }) {
             <h4 className="text-white font-semibold mb-4">{t.footer.navigation}</h4>
             <ul className="space-y-2">
               <li>
+                <Link href={`/${locale}/stages`} className="text-gray-400 hover:text-blue-400 transition text-sm">
+                  {t.nav.stages}
+                </Link>
+              </li>
+              <li>
                 <Link href={`/${locale}/actualites`} className="text-gray-400 hover:text-yellow-500 transition text-sm">
                   {t.nav.news}
                 </Link>

@@ -6,8 +6,8 @@ import LanguageSwitcher from './LanguageSwitcher'
 
 export default function Header({ locale, t }: { locale: Locale; t: Messages }) {
   // Liens du menu : uniquement des pages qui existent vraiment.
-  // (Les stages seront ajoutés à l'étape 4.)
   const links = [
+    { href: `/${locale}/stages`, label: t.nav.stages, hover: 'hover:text-blue-400' },
     { href: `/${locale}/actualites`, label: t.nav.news, hover: 'hover:text-yellow-500' },
     { href: `/${locale}/articles`, label: t.nav.articles, hover: 'hover:text-red-500' },
   ]

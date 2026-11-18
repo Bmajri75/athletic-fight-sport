@@ -10,6 +10,7 @@ const fr = {
       'Association de sports de combat fondée en 2019, ouverte à toutes et à tous : MMA, BJJ et Muay Thaï avec un instructeur diplômé BPJEPS.',
   },
   nav: {
+    stages: 'Stages',
     news: 'Actualités',
     articles: 'Articles',
     languageLabel: 'Langue',
@@ -19,6 +20,7 @@ const fr = {
     intro: (disciplines: string) =>
       `${disciplines} : des entraînements encadrés par un instructeur diplômé, ouverts aux débutants comme aux confirmés.`,
     and: 'et',
+    ctaStages: 'Nos stages à l’étranger',
     ctaArticles: 'Derniers articles',
     ctaNews: 'Actualités',
     facts: {
@@ -44,6 +46,40 @@ const fr = {
     title: 'Actualités',
     rssTitle: 'Actualités MMA (Sherdog, en anglais)',
     rssEmpty: 'Le flux d’actualités est momentanément indisponible.',
+  },
+  stages: {
+    listTitle: 'Nos stages à l’étranger',
+    listIntro:
+      'Des stages de MMA, BJJ et Muay Thaï d’une semaine, encadrés par notre instructeur diplômé, avec hébergement et repas.',
+    listEmpty: 'Aucun stage programmé pour le moment.',
+    metaListDescription:
+      'Stages de MMA, BJJ et Muay Thaï à l’étranger organisés par Athletic Fight Sports : entraînements, hébergement, repas et transferts.',
+    seeDetails: 'Voir le stage',
+    tbc: 'À confirmer',
+    datesLabel: 'Dates',
+    locationLabel: 'Lieu',
+    disciplinesLabel: 'Disciplines',
+    placesLabel: 'Places',
+    places: (n: number) => `${n} places`,
+    levelLabel: 'Niveau requis',
+    from: 'à partir de',
+    perPerson: 'par personne',
+    priceTbc: 'Prix à confirmer',
+    deposit: (amount: string, percent: number) => `Acompte de ${percent} % à la réservation : ${amount}`,
+    balance: (days: number) => `Solde à régler au plus tard ${days} jours avant le départ.`,
+    included: 'Compris',
+    notIncluded: 'Non compris',
+    programTitle: 'Programme jour par jour',
+    programIndicative: 'Programme indicatif, susceptible d’évoluer.',
+    day: (n: number) => `Jour ${n}`,
+    cancellationTitle: 'Conditions d’annulation',
+    faqTitle: 'Questions fréquentes',
+    book: 'Réserver',
+    bookingSoon: 'Réservations bientôt ouvertes',
+    bookingSoonText:
+      'Les réservations ne sont pas encore ouvertes. Les dates et les dernières informations seront publiées ici.',
+    full: 'Complet',
+    backToList: '← Tous les stages',
   },
   notFound: {
     title: 'Page introuvable',
