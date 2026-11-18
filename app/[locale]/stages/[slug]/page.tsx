@@ -4,6 +4,7 @@
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import BookingForm, { type FormuleOption } from '@/components/BookingForm'
+import { memberships } from '@/content/memberships'
 import { activeFormules, depositCents, getStage } from '@/content/stages'
 import { isLocale } from '@/lib/i18n/config'
 import { getDictionary } from '@/lib/i18n/dictionary'
@@ -50,7 +51,14 @@ export default async function StagePage({ params, searchParams }: PageProps<'/[l
   const bookable: FormuleOption[] = formules.flatMap((f) => {
     const plan = computePaymentPlan(stage, f.id)
     if (!plan.ok) return []
-    return [{ id: f.id, name: tr(f.name, locale), firstPaymentLabel: formatPrice(plan.firstPaymentCents, stage.currency, locale) }]
+    return [
+      {
+        id: f.id,
+        name: tr(f.name, locale),
+        firstPaymentLabel: formatPrice(plan.firstPaymentCents, stage.currency, locale),
+        firstPaymentCents: plan.firstPaymentCents,
+      },
+    ]
   })
   const canBook = open && remaining !== null && !isFull && bookable.length > 0
   const showTestBanner = open && isStripeTestMode()
@@ -184,7 +192,10 @@ export default async function StagePage({ params, searchParams }: PageProps<'/[l
 
           {/* Séjour réservé aux adhérents (cadre associatif) */}
           <p className="text-sm text-blue-300 bg-gray-800 border border-blue-500/40 rounded-lg px-4 py-3">
-            🤝 {t.membersOnly}
+            🤝 {t.membersOnly(formatPrice(memberships.sejour.priceCents, stage.currency, locale))}{' '}
+            <Link href={`/${locale}/adhesion`} className="underline hover:text-white">
+              {dict.nav.membership} →
+            </Link>
           </p>
 
           {/* Réservation : formulaire si possible, sinon bouton désactivé */}
@@ -196,6 +207,8 @@ export default async function StagePage({ params, searchParams }: PageProps<'/[l
                 stageSlug={stage.slug}
                 formules={bookable}
                 disciplines={stage.disciplines}
+                currency={stage.currency}
+                membershipFeeCents={memberships.sejour.priceCents}
               />
             </div>
           ) : (

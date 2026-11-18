@@ -48,6 +48,12 @@ export default async function HomePage({ params }: PageProps<'/[locale]'>) {
             {t.home.ctaStages}
           </Link>
           <Link
+            href={`/${locale}/adhesion`}
+            className="bg-gray-800 hover:bg-gray-700 text-white font-semibold px-6 py-3 rounded-lg border border-gray-700 transition"
+          >
+            {t.nav.membership}
+          </Link>
+          <Link
             href={`/${locale}/articles`}
             className="bg-gray-800 hover:bg-gray-700 text-white font-semibold px-6 py-3 rounded-lg border border-gray-700 transition"
           >

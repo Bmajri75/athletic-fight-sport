@@ -12,6 +12,8 @@
 import { NextResponse } from 'next/server'
 import type Stripe from 'stripe'
 import { loadBooking as loadFullBooking, sendBalancePaidEmails, sendBookingConfirmedEmails } from '@/lib/email/booking-emails'
+import { sendMemberEmails } from '@/lib/email/member-emails'
+import { abandonMember, activateMember } from '@/lib/memberships'
 import { getStripe } from '@/lib/stripe'
 import { getSupabaseAdmin } from '@/lib/supabase/admin'
 
@@ -20,6 +22,7 @@ interface BookingRow {
   status: string
   price_cents: number
   amount_paid_cents: number
+  membership_fee_cents: number
   stripe_first_session_id: string | null
   stripe_balance_session_id: string | null
 }
@@ -74,7 +77,7 @@ async function loadBooking(id: string | undefined): Promise<BookingRow | null> {
   if (!id) return null
   const { data, error } = await getSupabaseAdmin()
     .from('bookings')
-    .select('id, status, price_cents, amount_paid_cents, stripe_first_session_id, stripe_balance_session_id')
+    .select('id, status, price_cents, amount_paid_cents, membership_fee_cents, stripe_first_session_id, stripe_balance_session_id')
     .eq('id', id)
     .maybeSingle()
   if (error) throw error
@@ -95,6 +98,10 @@ async function onCompleted(session: Stripe.Checkout.Session) {
     return
   }
   if (session.payment_status !== 'paid') return
+
+  // Adhésion seule (page /adhesion)
+  if (session.metadata?.payment === 'membership') return onMembershipPaid(session)
+
   const booking = await loadBooking(session.metadata?.booking_id)
   if (!booking) {
     console.error('[webhook] paiement reçu pour une réservation inconnue :', session.id)
@@ -118,7 +125,13 @@ async function onCompleted(session: Stripe.Checkout.Session) {
     console.warn('[webhook] paiement reçu après expiration du blocage, vérifier les places :', booking.id)
   }
 
-  const paid = booking.amount_paid_cents + (session.amount_total ?? 0)
+  // Adhésion séjour payée avec l'acompte : activée AVANT la mise à jour de la
+  // réservation (si Stripe renvoie l'événement, l'activation ne se refait pas).
+  if (!isBalance && session.metadata?.member_id) await activateMember(session.metadata.member_id, session.id)
+
+  // Montant qui revient au SÉJOUR (l'adhésion de 20 € n'en fait pas partie)
+  const stayAmount = (session.amount_total ?? 0) - (isBalance ? 0 : booking.membership_fee_cents)
+  const paid = booking.amount_paid_cents + stayAmount
   const status = paid >= booking.price_cents ? 'paid_in_full' : 'deposit_paid'
   const update: Record<string, unknown> = { amount_paid_cents: paid, status, updated_at: new Date().toISOString() }
   if (!isBalance && !booking.stripe_first_session_id) update.stripe_first_session_id = session.id
@@ -136,8 +149,22 @@ async function onCompleted(session: Stripe.Checkout.Session) {
   }
 }
 
+// Adhésion seule payée : activation (12 mois) + e-mails
+async function onMembershipPaid(session: Stripe.Checkout.Session) {
+  const memberId = session.metadata?.member_id
+  if (!memberId) return
+  const member = await activateMember(memberId, session.id)
+  if (!member) return // déjà activée (événement renvoyé par Stripe)
+  try {
+    await sendMemberEmails(member)
+  } catch (err) {
+    console.error('[webhook] e-mails d’adhésion impossibles (seront réessayés) :', err)
+  }
+}
+
 // Paiement abandonné ou refusé : la place bloquée est libérée
 async function onFailed(session: Stripe.Checkout.Session) {
+  if (session.metadata?.member_id) await abandonMember(session.metadata.member_id)
   if (session.metadata?.payment !== 'first') return // un lien de solde expiré ne change rien
   const { error } = await getSupabaseAdmin()
     .from('bookings')

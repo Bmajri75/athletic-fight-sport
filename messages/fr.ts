@@ -15,6 +15,7 @@ const fr = {
   },
   nav: {
     stages: 'Stages',
+    membership: 'Adhésion',
     news: 'Actualités',
     articles: 'Articles',
     languageLabel: 'Langue',
@@ -58,8 +59,8 @@ const fr = {
     listEmpty: 'Aucun stage programmé pour le moment.',
     metaListDescription:
       'Séjours sportifs de MMA, BJJ et Muay Thaï à l’étranger organisés par l’association Athletic Fight Sports pour ses adhérents : entraînements, hébergement, repas et transferts.',
-    membersOnly:
-      'Séjour réservé aux adhérents de l’association : vous adhérez en réservant, l’adhésion est comprise dans le prix.',
+    membersOnly: (fee: string) =>
+      `Séjour réservé aux adhérents de l’association : déjà adhérent(e) AFS, ou adhésion « séjours sportifs » à ${fee} (12 mois) lors de la réservation.`,
     seeDetails: 'Voir le stage',
     tbc: 'À confirmer',
     datesLabel: 'Dates',
@@ -99,8 +100,10 @@ const fr = {
     discipline: 'Discipline principale',
     allDisciplines: 'Toutes',
     adult: 'Je certifie avoir 18 ans ou plus.',
-    membership:
-      'Je suis adhérent(e) de l’association Athletic Fight Sports, ou j’y adhère en réservant (adhésion comprise dans le prix du séjour).',
+    membershipTitle: 'Adhésion à l’association',
+    membershipExisting: 'Je suis déjà adhérent(e) AFS (adhésion en cours) – vérifié avec mon e-mail',
+    membershipNew: (fee: string) => `J’adhère pour les séjours sportifs (+${fee}, valable 12 mois)`,
+    totalNow: (amount: string) => `Total à payer maintenant : ${amount}`,
     cgvBefore: 'J’ai lu et j’accepte les ',
     cgvLink: 'conditions générales de vente',
     cgvAfter: ', y compris ce qui n’est pas compris dans le prix.',
@@ -118,6 +121,8 @@ const fr = {
       formule_unavailable: 'Cette formule n’est pas disponible.',
       stage_started: 'Ce stage a déjà commencé.',
       full: 'Désolé, ce stage est complet.',
+      not_member:
+        'Nous ne trouvons pas d’adhésion en cours avec cet e-mail. Choisissez l’adhésion séjours sportifs, ou utilisez l’e-mail de votre adhésion.',
       server_error: 'Une erreur est survenue. Réessayez dans quelques minutes.',
     },
   },
@@ -149,6 +154,35 @@ const fr = {
     draftBanner:
       'MODÈLE À FAIRE RELIRE PAR UN PROFESSIONNEL – ce texte n’a pas encore de valeur juridique validée.',
     updated: (date: string) => `Dernière mise à jour : ${date}`,
+  },
+  membership: {
+    title: 'Adhérer à Athletic Fight Sports',
+    intro:
+      'Rejoignez l’association ! L’adhésion est valable 12 mois à partir du jour du paiement. Renouvellement anticipé : la nouvelle période commence à la fin de l’actuelle, sans perdre de jours.',
+    metaDescription:
+      'Adhésion à l’association Athletic Fight Sports : cours de MMA, BJJ et Muay Thaï toute l’année, ou adhésion séjours sportifs. Paiement en ligne sécurisé.',
+    validity: 'Valable 12 mois',
+    choose: 'Choisir cette adhésion',
+    formTitle: 'Vos informations',
+    pay: (amount: string) => `Payer l’adhésion (${amount})`,
+    adultsOnly:
+      'Adhésion en ligne réservée aux personnes majeures. Pour un mineur, contactez l’association.',
+    cgvBefore: 'J’ai lu et j’accepte les ',
+    cgvLink: 'conditions générales',
+    cgvAfter: ' (adhésions).',
+    soon: 'Adhésion en ligne bientôt disponible',
+    soonText: 'Le paiement en ligne des adhésions n’est pas encore ouvert. Contactez l’association pour adhérer.',
+    cancelled: 'Paiement annulé : aucune somme n’a été prélevée.',
+    thanksTitle: 'Merci, bienvenue au club !',
+    thanksText: (email: string) =>
+      `Votre adhésion est enregistrée. Une confirmation va être envoyée à ${email}.`,
+    pendingText: 'Votre paiement est en cours de vérification. Vous recevrez un e-mail dès qu’il sera confirmé.',
+    back: '← Retour à l’accueil',
+    errors: {
+      invalid_form: 'Merci de vérifier les champs du formulaire.',
+      closed: 'Le paiement en ligne des adhésions n’est pas encore ouvert.',
+      server_error: 'Une erreur est survenue. Réessayez dans quelques minutes.',
+    },
   },
   notFound: {
     title: 'Page introuvable',

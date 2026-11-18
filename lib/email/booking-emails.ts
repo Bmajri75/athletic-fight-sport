@@ -31,7 +31,7 @@ type SentColumn =
   | 'departure_reminder_sent_at'
 
 export const BOOKING_COLUMNS =
-  'id, stage_slug, formule, locale, first_name, last_name, email, phone, level, discipline, cgv_version, status, price_cents, amount_paid_cents, balance_due_date, balance_token, created_at'
+  'id, stage_slug, formule, locale, first_name, last_name, email, phone, level, discipline, cgv_version, membership_option, membership_fee_cents, status, price_cents, amount_paid_cents, balance_due_date, balance_token, created_at'
 
 export async function loadBooking(id: string): Promise<BookingRecord | null> {
   const { data, error } = await getSupabaseAdmin().from('bookings').select(BOOKING_COLUMNS).eq('id', id).maybeSingle()

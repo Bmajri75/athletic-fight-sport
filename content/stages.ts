@@ -179,8 +179,8 @@ export const stages: Stage[] = [
       {
         question: { fr: 'Faut-il être adhérent de l’association ?', en: 'Do I need to be a member of the association?' },
         answer: {
-          fr: 'Oui : ce séjour sportif est organisé par l’association pour ses adhérents. Si vous ne l’êtes pas encore, vous adhérez au moment de la réservation ; l’adhésion est comprise dans le prix.',
-          en: 'Yes: this sports stay is organised by the association for its members. If you are not a member yet, you join when booking; membership is included in the price.',
+          fr: 'Oui : ce séjour sportif est organisé par l’association pour ses adhérents. Si vous avez déjà une adhésion AFS en cours, utilisez le même e-mail pour réserver. Sinon, vous prenez l’adhésion « séjours sportifs » (20 €, valable 12 mois) au moment de la réservation.',
+          en: 'Yes: this sports stay is organised by the association for its members. If you already have a current AFS membership, book with the same email. Otherwise, you take the “sports stays” membership (€20, valid 12 months) when booking.',
         },
       },
       {

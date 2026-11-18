@@ -14,6 +14,7 @@ const en: Messages = {
   },
   nav: {
     stages: 'Camps',
+    membership: 'Membership',
     news: 'News',
     articles: 'Articles',
     languageLabel: 'Language',
@@ -57,8 +58,8 @@ const en: Messages = {
     listEmpty: 'No camps scheduled at the moment.',
     metaListDescription:
       'MMA, BJJ and Muay Thai sports stays abroad, organised by the Athletic Fight Sports association for its members: training, accommodation, meals and transfers.',
-    membersOnly:
-      'Stay reserved for members of the association: you become a member when booking, membership is included in the price.',
+    membersOnly: (fee: string) =>
+      `Stay reserved for members of the association: already an AFS member, or “sports stays” membership at ${fee} (12 months) when booking.`,
     seeDetails: 'View camp',
     tbc: 'To be confirmed',
     datesLabel: 'Dates',
@@ -98,8 +99,10 @@ const en: Messages = {
     discipline: 'Main discipline',
     allDisciplines: 'All',
     adult: 'I confirm I am 18 or older.',
-    membership:
-      'I am a member of the Athletic Fight Sports association, or I become one by booking (membership included in the price of the stay).',
+    membershipTitle: 'Association membership',
+    membershipExisting: 'I am already an AFS member (current membership) – checked with my email',
+    membershipNew: (fee: string) => `I join for the sports stays (+${fee}, valid 12 months)`,
+    totalNow: (amount: string) => `Total to pay now: ${amount}`,
     cgvBefore: 'I have read and accept the ',
     cgvLink: 'terms and conditions of sale',
     cgvAfter: ', including what is not included in the price.',
@@ -117,6 +120,8 @@ const en: Messages = {
       formule_unavailable: 'This package is not available.',
       stage_started: 'This camp has already started.',
       full: 'Sorry, this camp is sold out.',
+      not_member:
+        'We cannot find a current membership for this email. Choose the sports stays membership, or use the email of your membership.',
       server_error: 'Something went wrong. Please try again in a few minutes.',
     },
   },
@@ -147,6 +152,33 @@ const en: Messages = {
     privacy: 'Privacy policy',
     draftBanner: 'DRAFT TO BE REVIEWED BY A PROFESSIONAL – this text has not been legally validated yet.',
     updated: (date: string) => `Last updated: ${date}`,
+  },
+  membership: {
+    title: 'Join Athletic Fight Sports',
+    intro:
+      'Join the association! Membership is valid for 12 months from the day of payment. Early renewal: the new period starts when the current one ends, so you lose no days.',
+    metaDescription:
+      'Athletic Fight Sports membership: MMA, BJJ and Muay Thai classes all year round, or sports stays membership. Secure online payment.',
+    validity: 'Valid 12 months',
+    choose: 'Choose this membership',
+    formTitle: 'Your details',
+    pay: (amount: string) => `Pay the membership (${amount})`,
+    adultsOnly: 'Online membership is for adults only. For a minor, please contact the association.',
+    cgvBefore: 'I have read and accept the ',
+    cgvLink: 'terms and conditions',
+    cgvAfter: ' (memberships).',
+    soon: 'Online membership coming soon',
+    soonText: 'Online membership payment is not open yet. Please contact the association to join.',
+    cancelled: 'Payment cancelled: you have not been charged.',
+    thanksTitle: 'Thank you, welcome to the club!',
+    thanksText: (email: string) => `Your membership is confirmed. A confirmation will be sent to ${email}.`,
+    pendingText: 'Your payment is being verified. You will receive an email as soon as it is confirmed.',
+    back: '← Back to home',
+    errors: {
+      invalid_form: 'Please check the form fields.',
+      closed: 'Online membership payment is not open yet.',
+      server_error: 'Something went wrong. Please try again in a few minutes.',
+    },
   },
   notFound: {
     title: 'Page not found',

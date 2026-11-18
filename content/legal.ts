@@ -17,7 +17,7 @@ import type { Locale } from '@/lib/i18n/config'
 
 // Version des CGV, enregistrée avec chaque réservation.
 // À CHANGER à chaque modification des CGV (ex. '2027-01').
-export const CGV_VERSION = 'brouillon-2026-11-v2'
+export const CGV_VERSION = 'brouillon-2026-11-v3'
 export const LEGAL_UPDATED = '2026-11-18'
 
 export type LegalKey = 'mentions' | 'cgv' | 'privacy'
@@ -99,7 +99,7 @@ const mentionsEn: LegalDoc = {
 // ─── Conditions générales de vente ──────────────────────────────────────────
 
 const cgvFr: LegalDoc = {
-  title: 'Conditions générales de vente – Séjours sportifs',
+  title: 'Conditions générales de vente – Adhésions et séjours sportifs',
   intro: `Version ${CGV_VERSION}. Ces conditions s’appliquent à toute réservation, sur ce site, d’un séjour sportif (« stage ») organisé par l’association pour ses adhérents. En réservant, le participant déclare les avoir lues et acceptées.`,
   sections: [
     {
@@ -129,7 +129,7 @@ const cgvFr: LegalDoc = {
       title: '3. Conditions de participation',
       body: [
         '• Être âgé(e) de 18 ans ou plus à la date du stage.',
-        `• Être adhérent(e) de l’association. Si le participant n’est pas déjà membre, il adhère lors de la réservation (case à cocher) ; le coût de l’adhésion est compris dans le prix du séjour. ${todo('durée de l’adhésion (ex. saison sportive en cours) et montant de la cotisation compris dans le prix')}`,
+        '• Être adhérent(e) de l’association à la date de la réservation (adhésion annuelle ou adhésion « séjours sportifs » en cours de validité, voir article 11). Le participant qui n’est pas adhérent prend l’adhésion « séjours sportifs » lors de la réservation ; elle s’ajoute au prix du séjour.',
         `• Niveau requis : indiqué sur la page du stage. ${todo('préciser si un niveau minimum est exigé')}`,
         `• ${todo('certificat médical de non contre-indication à la pratique des sports de combat : exigé ou non, et à quel moment le fournir')}`,
         '• Respecter les consignes de sécurité des encadrants. L’association peut exclure un participant dont le comportement met en danger les autres, sans remboursement.',
@@ -195,18 +195,30 @@ const cgvFr: LegalDoc = {
       ],
     },
     {
-      title: '11. Données personnelles',
-      body: ['Les données collectées lors de la réservation sont traitées comme décrit dans la « Politique de confidentialité ».'],
+      title: '11. Adhésions',
+      body: [
+        'L’association propose deux adhésions, payables sur ce site :',
+        '• Adhésion annuelle – cours toute l’année : 250 €. Elle donne accès aux entraînements du club et aux séjours sportifs.',
+        '• Adhésion « séjours sportifs » : 20 €. Elle permet uniquement de participer aux séjours sportifs de l’association.',
+        'Chaque adhésion est valable 12 mois à compter du jour du paiement. En cas de renouvellement avant l’échéance, la nouvelle période commence à la fin de la période en cours.',
+        'Une adhésion déjà en cours est reconnue avec l’adresse e-mail utilisée lors de l’adhésion. L’adhésion en ligne est réservée aux personnes majeures.',
+        'L’adhérent s’engage à respecter les statuts et le règlement intérieur de l’association. [À COMPLÉTER : lien vers les statuts / le règlement intérieur]',
+        '[À VÉRIFIER : la cotisation est-elle remboursable (ex. en cas d’annulation du séjour par l’association, ou dans les 14 jours suivant l’adhésion en ligne) ? Préciser la règle.]',
+      ],
     },
     {
-      title: '12. Réclamations et médiation',
+      title: '12. Données personnelles',
+      body: ['Les données collectées lors de l’adhésion et de la réservation sont traitées comme décrit dans la « Politique de confidentialité ».'],
+    },
+    {
+      title: '13. Réclamations et médiation',
       body: [
         `Toute réclamation peut être adressée par e-mail à ${L.email}. L’association s’engage à répondre dans un délai de 30 jours.`,
         `En cas de désaccord persistant, le participant peut recourir gratuitement au médiateur de la consommation : ${mediator}.`,
       ],
     },
     {
-      title: '13. Droit applicable',
+      title: '14. Droit applicable',
       body: [
         'Les présentes conditions sont soumises au droit français. La version française fait foi. À défaut d’accord amiable, les tribunaux compétents sont ceux désignés par la loi.',
       ],
@@ -215,7 +227,7 @@ const cgvFr: LegalDoc = {
 }
 
 const cgvEn: LegalDoc = {
-  title: 'Terms and conditions of sale – Sports stays',
+  title: 'Terms and conditions of sale – Memberships and sports stays',
   intro: `Version ${CGV_VERSION}. This English text is a translation provided for information: the French version prevails. These terms apply to any booking on this website of a sports stay (“camp”) organised by the association for its members; by booking, participants confirm they have read and accepted them.`,
   sections: [
     {
@@ -245,7 +257,7 @@ const cgvEn: LegalDoc = {
       title: '3. Who can take part',
       body: [
         '• Participants must be 18 or older on the camp dates.',
-        `• Participants must be members of the association. Non-members join when booking (checkbox); the membership fee is included in the price of the stay. ${todo('durée et montant de l’adhésion')}`,
+        '• Participants must be members of the association when booking (annual membership or current “sports stays” membership, see section 11). Non-members take the “sports stays” membership when booking; it is added to the price of the stay.',
         `• Required level: shown on the camp page. ${todo('niveau minimum')}`,
         `• ${todo('certificat médical : exigé ou non')}`,
         '• Participants must follow the coaches’ safety instructions. Anyone whose behaviour endangers others may be excluded without refund.',
@@ -310,16 +322,28 @@ const cgvEn: LegalDoc = {
         'Participants are responsible for their travel documents (valid passport, visa if needed, health formalities): missing documents give no right to a refund.',
       ],
     },
-    { title: '11. Personal data', body: ['Data collected when booking is handled as described in the “Privacy policy”.'] },
     {
-      title: '12. Complaints and mediation',
+      title: '11. Memberships',
+      body: [
+        'The association offers two memberships, payable on this website:',
+        '• Annual membership – classes all year round: €250. It gives access to the club’s training sessions and to the sports stays.',
+        '• “Sports stays” membership: €20. It only allows taking part in the association’s sports stays.',
+        'Each membership is valid for 12 months from the day of payment. When renewing early, the new period starts at the end of the current one.',
+        'A current membership is recognised with the email address used when joining. Online membership is for adults only.',
+        'Members agree to comply with the association’s statutes and internal rules. [À COMPLÉTER : lien vers les statuts]',
+        '[À VÉRIFIER : règle de remboursement de la cotisation]',
+      ],
+    },
+    { title: '12. Personal data', body: ['Data collected when joining and booking is handled as described in the “Privacy policy”.'] },
+    {
+      title: '13. Complaints and mediation',
       body: [
         `Complaints can be sent by email to ${L.email}. The association will reply within 30 days.`,
         `If the disagreement persists, consumers may use the consumer mediator free of charge: ${mediator}.`,
       ],
     },
     {
-      title: '13. Governing law',
+      title: '14. Governing law',
       body: ['These terms are governed by French law. The French version prevails. Failing an amicable agreement, the courts designated by law have jurisdiction.'],
     },
   ],
@@ -335,7 +359,7 @@ const privacyFr: LegalDoc = {
       title: 'Données collectées',
       body: [
         'Lors d’une réservation : prénom, nom, e-mail, téléphone, niveau, discipline principale, confirmation d’avoir 18 ans ou plus, adhésion à l’association, formule choisie, montants payés et historique de paiement.',
-        'Les participants qui adhèrent en réservant sont inscrits au registre des adhérents de l’association.',
+        'Lors d’une adhésion : prénom, nom, e-mail, téléphone, type d’adhésion, montant payé et dates de validité. Les adhérents sont inscrits au registre des adhérents de l’association.',
         'Les données de carte bancaire sont saisies directement chez Stripe : l’association n’y a jamais accès.',
       ],
     },
@@ -364,6 +388,7 @@ const privacyFr: LegalDoc = {
       title: 'Durée de conservation',
       body: [
         '• Données de réservation : pendant la relation, puis 3 ans après le stage.',
+        '• Données d’adhésion : pendant l’adhésion, puis 3 ans après sa fin.',
         '• Pièces comptables (paiements) : 10 ans (obligation légale).',
         '• Paiements abandonnés (réservation non payée) : supprimés au bout de 6 mois. [À METTRE EN PLACE : suppression automatique]',
       ],
@@ -393,7 +418,7 @@ const privacyEn: LegalDoc = {
       title: 'Data we collect',
       body: [
         'When you book: first name, last name, email, phone, level, main discipline, confirmation that you are 18 or older, membership of the association, chosen package, amounts paid and payment history.',
-        'Participants who join when booking are added to the association’s register of members.',
+        'When joining: first name, last name, email, phone, membership type, amount paid and validity dates. Members are added to the association’s register of members.',
         'Card details are entered directly with Stripe: the association never has access to them.',
       ],
     },
@@ -421,6 +446,7 @@ const privacyEn: LegalDoc = {
       title: 'Retention',
       body: [
         '• Booking data: during the relationship, then 3 years after the camp.',
+        '• Membership data: during the membership, then 3 years after it ends.',
         '• Accounting records (payments): 10 years (legal obligation).',
         '• Abandoned payments: deleted after 6 months.',
       ],

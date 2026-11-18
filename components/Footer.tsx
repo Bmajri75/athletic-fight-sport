@@ -33,6 +33,11 @@ export default function Footer({ locale, t }: { locale: Locale; t: Messages }) {
                 </Link>
               </li>
               <li>
+                <Link href={`/${locale}/adhesion`} className="text-gray-400 hover:text-green-400 transition text-sm">
+                  {t.nav.membership}
+                </Link>
+              </li>
+              <li>
                 <Link href={`/${locale}/actualites`} className="text-gray-400 hover:text-yellow-500 transition text-sm">
                   {t.nav.news}
                 </Link>

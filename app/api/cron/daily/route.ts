@@ -23,6 +23,8 @@ import {
   sendOverdueAlert,
 } from '@/lib/email/booking-emails'
 import type { BookingRecord } from '@/lib/email/templates'
+import { sendMemberEmails } from '@/lib/email/member-emails'
+import { MEMBER_COLUMNS, type MemberRecord } from '@/lib/memberships'
 import { minusDays, todayIso } from '@/lib/stages/booking'
 import { getSupabaseAdmin } from '@/lib/supabase/admin'
 
@@ -54,7 +56,7 @@ export async function GET(request: Request) {
 
   const supabase = getSupabaseAdmin()
   const today = todayIso()
-  const done = { retries: 0, balanceRequests: 0, reminders: 0, overdueAlerts: 0, departureReminders: 0, expiredHolds: 0 }
+  const done = { memberEmailRetries: 0, retries: 0, balanceRequests: 0, reminders: 0, overdueAlerts: 0, departureReminders: 0, expiredHolds: 0 }
 
   // Ménage : les paiements abandonnés dont le blocage est dépassé passent en "expired"
   const { data: expired } = await supabase
@@ -128,6 +130,23 @@ export async function GET(request: Request) {
     } catch (err) {
       // Une réservation en erreur ne bloque pas les autres
       console.error('[cron] erreur sur la réservation', row.id, err)
+    }
+  }
+
+  // Adhésions payées sur /adhesion dont un e-mail n'est pas parti : on réessaie
+  const { data: members } = await supabase
+    .from('members')
+    .select(MEMBER_COLUMNS)
+    .eq('status', 'paid')
+    .eq('source', 'site')
+    .is('booking_id', null)
+    .or('confirmation_sent_at.is.null,admin_notified_at.is.null')
+  for (const m of (members ?? []) as MemberRecord[]) {
+    try {
+      await sendMemberEmails(m)
+      done.memberEmailRetries++
+    } catch (err) {
+      console.error('[cron] e-mails d’adhésion en erreur', m.id, err)
     }
   }
 

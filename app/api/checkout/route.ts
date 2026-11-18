@@ -8,6 +8,7 @@
 //   • les clés secrètes restent sur le serveur.
 import { NextResponse } from 'next/server'
 import { z } from 'zod'
+import { memberships } from '@/content/memberships'
 import { getStage } from '@/content/stages'
 import { locales } from '@/lib/i18n/config'
 import { getSiteUrl } from '@/lib/site-url'
@@ -18,6 +19,7 @@ import {
   bookingAllowed,
   computePaymentPlan,
 } from '@/lib/stages/booking'
+import { abandonMember, createPendingMember, findActiveMembership } from '@/lib/memberships'
 import { getStripe } from '@/lib/stripe'
 import { getSupabaseAdmin } from '@/lib/supabase/admin'
 
@@ -43,7 +45,8 @@ const bodySchema = z.object({
   level: z.enum(['beginner', 'intermediate', 'advanced']),
   discipline: z.string().min(1).max(40),
   adult: z.literal(true), // case « J'ai 18 ans ou plus »
-  membership: z.literal(true), // case « Je suis / deviens adhérent(e) » (séjour réservé aux adhérents)
+  // Séjour réservé aux adhérents : déjà adhérent (vérifié en base) ou adhésion séjour payée maintenant
+  membership: z.enum(['existing', 'sejour']),
   cgvAccepted: z.literal(true), // case « J'accepte les CGV »
 })
 
@@ -72,7 +75,18 @@ export async function POST(request: Request) {
   const plan = computePaymentPlan(stage, body.formule)
   if (!plan.ok) return error(plan.reason, 409)
 
-  // 4. Réservation de la place (verrou en base : NULL = complet)
+  // 4. Adhésion : « déjà adhérent » est VÉRIFIÉ avec l'e-mail (adhésion en cours de validité)
+  if (body.membership === 'existing') {
+    try {
+      if (!(await findActiveMembership(body.email))) return error('not_member', 409)
+    } catch (err) {
+      console.error('[checkout] vérification de l’adhésion impossible :', err)
+      return error('server_error', 500)
+    }
+  }
+  const membershipFee = body.membership === 'sejour' ? memberships.sejour.priceCents : 0
+
+  // 5. Réservation de la place (verrou en base : NULL = complet)
   const supabase = getSupabaseAdmin()
   const { data: bookingId, error: reserveError } = await supabase.rpc('reserve_seat', {
     p_stage_slug: stage.slug,
@@ -86,7 +100,8 @@ export async function POST(request: Request) {
     p_level: body.level,
     p_discipline: body.discipline,
     p_adult_confirmed: body.adult,
-    p_membership_accepted: body.membership,
+    p_membership_option: body.membership,
+    p_membership_fee_cents: membershipFee,
     p_cgv_version: CGV_VERSION,
     p_price_cents: plan.priceCents,
     p_first_payment_cents: plan.firstPaymentCents,
@@ -99,7 +114,28 @@ export async function POST(request: Request) {
   }
   if (!bookingId) return error('full', 409)
 
-  // 5. Page de paiement Stripe
+  // 6. Adhésion séjour à payer avec l'acompte : créée "en attente", activée par le webhook
+  let memberId: string | null = null
+  if (body.membership === 'sejour') {
+    try {
+      memberId = await createPendingMember({
+        email: body.email,
+        firstName: body.firstName,
+        lastName: body.lastName,
+        phone: body.phone,
+        locale: body.locale,
+        type: 'sejour',
+        cgvVersion: CGV_VERSION,
+        bookingId: String(bookingId),
+      })
+    } catch (err) {
+      console.error('[checkout] création de l’adhésion impossible :', err)
+      await supabase.from('bookings').update({ status: 'expired' }).eq('id', bookingId)
+      return error('server_error', 500)
+    }
+  }
+
+  // 7. Page de paiement Stripe
   const formule = stage.formules.find((f) => f.id === body.formule)!
   const fr = body.locale === 'fr'
   const label =
@@ -111,7 +147,9 @@ export async function POST(request: Request) {
         ? `Paiement total – ${stage.title.fr}`
         : `Full payment – ${stage.title.en}`
   const site = getSiteUrl()
-  const metadata = { booking_id: String(bookingId), payment: 'first', kind: plan.kind }
+  const metadata: Record<string, string> = { booking_id: String(bookingId), payment: 'first', kind: plan.kind }
+  if (memberId) metadata.member_id = memberId
+  const currency = stage.currency.toLowerCase()
 
   try {
     const session = await getStripe().checkout.sessions.create(
@@ -126,11 +164,27 @@ export async function POST(request: Request) {
           {
             quantity: 1,
             price_data: {
-              currency: stage.currency.toLowerCase(),
+              currency,
               unit_amount: plan.firstPaymentCents,
               product_data: { name: label, description: formule.name[body.locale] },
             },
           },
+          // 2e ligne : l'adhésion séjours sportifs (20 €), si choisie
+          ...(memberId
+            ? [
+                {
+                  quantity: 1,
+                  price_data: {
+                    currency,
+                    unit_amount: membershipFee,
+                    product_data: {
+                      name: memberships.sejour.name[body.locale],
+                      description: memberships.sejour.description[body.locale],
+                    },
+                  },
+                },
+              ]
+            : []),
         ],
         metadata,
         payment_intent_data: { metadata, description: label },
@@ -148,6 +202,7 @@ export async function POST(request: Request) {
     // Stripe a échoué : on libère tout de suite la place
     console.error('[checkout] création de la session Stripe a échoué :', err)
     await supabase.from('bookings').update({ status: 'expired' }).eq('id', bookingId)
+    if (memberId) await abandonMember(memberId)
     return error('server_error', 500)
   }
 }

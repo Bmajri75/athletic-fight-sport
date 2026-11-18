@@ -11,11 +11,13 @@ import { useState, type FormEvent } from 'react'
 import type { FormuleId } from '@/content/stages'
 import type { Locale } from '@/lib/i18n/config'
 import { getDictionary } from '@/lib/i18n/dictionary'
+import { formatPrice } from '@/lib/stages/format'
 
 export interface FormuleOption {
   id: FormuleId
   name: string
   firstPaymentLabel: string // ex. "180 €"
+  firstPaymentCents: number
 }
 
 interface Props {
@@ -23,18 +25,27 @@ interface Props {
   stageSlug: string
   formules: FormuleOption[]
   disciplines: string[]
+  currency: string
+  membershipFeeCents: number // adhésion séjours sportifs (20 €)
 }
 
 const inputClass =
   'w-full bg-gray-900 border border-gray-700 rounded-lg px-3 py-2 text-white focus:border-red-500 focus:outline-none'
 
-export default function BookingForm({ locale, stageSlug, formules, disciplines }: Props) {
+export default function BookingForm({ locale, stageSlug, formules, disciplines, currency, membershipFeeCents }: Props) {
   const t = getDictionary(locale).booking
   const [formule, setFormule] = useState<FormuleId>(formules[0].id)
+  const [membership, setMembership] = useState<'existing' | 'sejour'>('sejour')
   const [submitting, setSubmitting] = useState(false)
   const [errorMessage, setErrorMessage] = useState<string | null>(null)
 
   const selected = formules.find((f) => f.id === formule) ?? formules[0]
+  const fee = formatPrice(membershipFeeCents, currency, locale)
+  const totalNow = formatPrice(
+    selected.firstPaymentCents + (membership === 'sejour' ? membershipFeeCents : 0),
+    currency,
+    locale,
+  )
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -53,7 +64,7 @@ export default function BookingForm({ locale, stageSlug, formules, disciplines }
       level: data.get('level'),
       discipline: data.get('discipline'),
       adult: data.get('adult') === 'on',
-      membership: data.get('membership') === 'on',
+      membership,
       cgvAccepted: data.get('cgv') === 'on',
     }
 
@@ -147,10 +158,31 @@ export default function BookingForm({ locale, stageSlug, formules, disciplines }
         <input type="checkbox" name="adult" required className="mt-1" />
         <span>{t.adult}</span>
       </label>
-      <label className="flex items-start gap-2 text-sm">
-        <input type="checkbox" name="membership" required className="mt-1" />
-        <span>{t.membership}</span>
-      </label>
+      <fieldset className="border border-gray-700 rounded-lg p-3">
+        <legend className="text-sm text-gray-400 px-1">{t.membershipTitle}</legend>
+        <label className="flex items-start gap-2 text-sm mb-2">
+          <input
+            type="radio"
+            name="membership"
+            value="sejour"
+            checked={membership === 'sejour'}
+            onChange={() => setMembership('sejour')}
+            className="mt-1"
+          />
+          <span>{t.membershipNew(fee)}</span>
+        </label>
+        <label className="flex items-start gap-2 text-sm">
+          <input
+            type="radio"
+            name="membership"
+            value="existing"
+            checked={membership === 'existing'}
+            onChange={() => setMembership('existing')}
+            className="mt-1"
+          />
+          <span>{t.membershipExisting}</span>
+        </label>
+      </fieldset>
       <label className="flex items-start gap-2 text-sm">
         <input type="checkbox" name="cgv" required className="mt-1" />
         <span>
@@ -175,6 +207,7 @@ export default function BookingForm({ locale, stageSlug, formules, disciplines }
       >
         {submitting ? t.submitting : t.submitDeposit(selected.firstPaymentLabel)}
       </button>
+      {membership === 'sejour' && <p className="text-sm text-gray-300 font-semibold">{t.totalNow(totalNow)}</p>}
       <p className="text-xs text-gray-400">{t.securePayment}</p>
     </form>
   )

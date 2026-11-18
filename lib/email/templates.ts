@@ -22,6 +22,8 @@ export interface BookingRecord {
   level: string
   discipline: string
   cgv_version: string
+  membership_option: 'existing' | 'sejour'
+  membership_fee_cents: number
   status: string
   price_cents: number
   amount_paid_cents: number
@@ -74,6 +76,12 @@ function email(to: string, subject: string, title: string, body: string): Email 
   return { to, subject, html, text: toText(html) }
 }
 
+// E-mail simple : paragraphes + liste + paragraphes (textes échappés automatiquement)
+export function renderEmail(to: string, subject: string, title: string, before: string[], items: string[], after: string[]): Email {
+  const p = (lines: string[]) => lines.map((l) => `<p>${esc(l)}</p>`).join('')
+  return email(to, subject, title, `${p(before)}${items.length ? list(items) : ''}${p(after)}`)
+}
+
 // ─── Petits utilitaires ─────────────────────────────────────────────────────
 
 function money(cents: number, stage: Stage, locale: Locale) {
@@ -111,9 +119,13 @@ export function confirmationEmail(stage: Stage, b: BookingRecord): Email {
     `${fr ? 'Stage' : 'Camp'} : ${tr(stage.title, l)}`,
     `${fr ? 'Dates' : 'Dates'} : ${datesText(stage, l)}`,
     `${fr ? 'Formule' : 'Package'} : ${formuleName(stage, b)}`,
-    fr ? 'Adhésion à l’association : comprise' : 'Association membership: included',
+    b.membership_option === 'sejour'
+      ? `${fr ? 'Adhésion séjours sportifs (12 mois)' : 'Sports stays membership (12 months)'} : ${money(b.membership_fee_cents, stage, l)} ${fr ? 'payée' : 'paid'}`
+      : fr
+        ? 'Adhésion : déjà adhérent(e) de l’association'
+        : 'Membership: already a member of the association',
     `${fr ? 'Prix total' : 'Total price'} : ${money(b.price_cents, stage, l)}`,
-    `${fr ? 'Déjà payé' : 'Paid'} : ${money(b.amount_paid_cents, stage, l)}`,
+    `${fr ? 'Déjà payé pour le séjour' : 'Paid for the stay'} : ${money(b.amount_paid_cents, stage, l)}`,
     ...(remaining > 0 ? [`${fr ? 'Reste à payer' : 'Balance due'} : ${money(remaining, stage, l)}`] : []),
   ])
 
@@ -240,7 +252,9 @@ ${list([
   `Formule : ${formuleName(stage, { ...b, locale: 'fr' })}`,
   `Payé : ${money(b.amount_paid_cents, stage, 'fr')} sur ${money(b.price_cents, stage, 'fr')}`,
   `Langue du client : ${b.locale}`,
-  'Adhésion : acceptée à la réservation → à inscrire au registre des adhérents si nouveau membre',
+  b.membership_option === 'sejour'
+    ? `Adhésion séjours sportifs payée (${money(b.membership_fee_cents, stage, 'fr')}) → à inscrire au registre des adhérents`
+    : 'Adhésion : déjà adhérent(e) (vérifié avec l’e-mail)',
   `Places restantes : ${seatsLeft ?? 'inconnu'} / ${stage.capacity}`,
 ])}
 <p style="color:#6b7280;font-size:13px">Réservation ${esc(b.id)}</p>`

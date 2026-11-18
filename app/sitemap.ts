@@ -13,6 +13,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: '', priority: 1 },
     { path: '/stages', priority: 0.9 },
     ...getPublishedStages().map((s) => ({ path: `/stages/${s.slug}`, priority: 0.9 })),
+    { path: '/adhesion', priority: 0.8 },
     { path: '/articles', priority: 0.6 },
     { path: '/actualites', priority: 0.5 },
     // Pages légales : seulement une fois relues (sinon elles sont en "noindex")
