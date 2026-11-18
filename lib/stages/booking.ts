@@ -8,9 +8,8 @@ import { depositCents, type FormuleId, type Stage } from '@/content/stages'
 import { isStripeTestMode } from '@/lib/stripe'
 import { getSupabaseAdmin } from '@/lib/supabase/admin'
 
-// Version des CGV acceptées, enregistrée avec chaque réservation.
-// À changer à chaque modification des CGV (étape 7).
-export const CGV_VERSION = 'brouillon-2026-11'
+// Version des CGV acceptées, enregistrée avec chaque réservation (définie dans content/legal.ts)
+export { CGV_VERSION } from '@/content/legal'
 
 // Durée pendant laquelle une place reste bloquée pendant le paiement.
 // Stripe impose au moins 30 min de validité pour une session de paiement ;

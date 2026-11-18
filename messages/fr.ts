@@ -134,6 +134,14 @@ const fr = {
     invalid: 'Ce lien de paiement n’est pas valide. Contactez l’association.',
     success: 'Merci, votre solde est payé ! Un e-mail de confirmation va vous être envoyé.',
   },
+  legal: {
+    mentions: 'Mentions légales',
+    cgv: 'Conditions générales de vente',
+    privacy: 'Politique de confidentialité',
+    draftBanner:
+      'MODÈLE À FAIRE RELIRE PAR UN PROFESSIONNEL – ce texte n’a pas encore de valeur juridique validée.',
+    updated: (date: string) => `Dernière mise à jour : ${date}`,
+  },
   notFound: {
     title: 'Page introuvable',
     text: 'Cette page n’existe pas ou a été déplacée.',

@@ -133,6 +133,13 @@ const en: Messages = {
     invalid: 'This payment link is not valid. Please contact the association.',
     success: 'Thank you, your balance is paid! A confirmation email will be sent to you.',
   },
+  legal: {
+    mentions: 'Legal notice',
+    cgv: 'Terms and conditions',
+    privacy: 'Privacy policy',
+    draftBanner: 'DRAFT TO BE REVIEWED BY A PROFESSIONAL – this text has not been legally validated yet.',
+    updated: (date: string) => `Last updated: ${date}`,
+  },
   notFound: {
     title: 'Page not found',
     text: 'This page does not exist or has been moved.',

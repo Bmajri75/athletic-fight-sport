@@ -81,11 +81,22 @@ export default function Footer({ locale, t }: { locale: Locale; t: Messages }) {
           )}
         </div>
 
-        {/* Copyright (les liens légaux reviendront à l'étape 7, quand les pages existeront) */}
-        <div className="border-t border-gray-800 pt-8">
+        {/* Copyright + liens légaux */}
+        <div className="border-t border-gray-800 pt-8 flex flex-col md:flex-row gap-4 justify-between items-center">
           <p className="text-gray-500 text-sm text-center md:text-left">
             © {new Date().getFullYear()} {site.name} ({site.shortName}). {t.footer.rights}
           </p>
+          <nav className="flex flex-wrap gap-4 text-sm text-gray-500 justify-center">
+            <Link href={`/${locale}/mentions-legales`} className="hover:text-white">
+              {t.legal.mentions}
+            </Link>
+            <Link href={`/${locale}/cgv`} className="hover:text-white">
+              {t.legal.cgv}
+            </Link>
+            <Link href={`/${locale}/confidentialite`} className="hover:text-white">
+              {t.legal.privacy}
+            </Link>
+          </nav>
         </div>
       </div>
     </footer>
