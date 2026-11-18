@@ -48,3 +48,6 @@ build/
 .DS_Store
 .env
 .env.local
+
+# Le modèle de variables (valeurs factices) doit être versionné
+!.env.example

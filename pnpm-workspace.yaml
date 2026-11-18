@@ -1,0 +1,3 @@
+allowBuilds:
+  # Résolveur utilisé par ESLint : son script d’installation n’est pas nécessaire
+  unrs-resolver: false

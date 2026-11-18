@@ -7,7 +7,7 @@ import Footer from '@/components/Footer'
 
 const inter = Inter({ subsets: ['latin'] })
 
-export const meta : Metadata = {
+export const metadata: Metadata = {
   title: 'Athletic Fight Sport - Techniques et Actualités',
   description: 'Site d’entraînement en sports de combat. Techniques, actualités et conseils pour progresser.',
 }

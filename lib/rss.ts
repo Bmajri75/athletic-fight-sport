@@ -1,35 +1,43 @@
 // lib/rss.ts
-import { parse } from 'rss-to-json';
+// Récupère un flux RSS avec le fetch natif de Next.js, puis le lit avec fast-xml-parser.
+// (On n'utilise plus "rss-to-json", qui embarquait une version vulnérable d'axios.)
+import { XMLParser } from 'fast-xml-parser';
 
-// Interface TypeScript pour définir la structure d'un article RSS
-// Cela remplace le "any" qui causait l'erreur
-interface RssArticle {
+// Structure d'un article RSS affiché sur le site
+export interface RssArticle {
   title: string;
   excerpt: string;
   link: string;
   pubDate: string;
 }
 
-// Interface pour un item brut du flux RSS
+// Structure brute d'un <item> dans le XML
 interface RssItem {
   title?: string;
   description?: string;
   link?: string;
-  published?: string;
   pubDate?: string;
-  [key: string]: unknown; // Permet d'autres propriétés inconnues
 }
 
 export async function fetchRssArticles(url: string): Promise<RssArticle[]> {
   try {
-    const response = await parse(url);
+    // revalidate: 3600 = Next.js garde le flux en cache 1 heure
+    const response = await fetch(url, { next: { revalidate: 3600 } });
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    const xml = await response.text();
 
-    // On cast les items en RssItem[] au lieu de any
-    return (response.items as RssItem[]).map((item) => ({
-      title: cleanHtml(item.title || ''),
-      excerpt: cleanHtml(item.description || '').substring(0, 200) + '...',
-      link: item.link || '',
-      pubDate: item.published || item.pubDate || new Date().toISOString(),
+    const parser = new XMLParser({ processEntities: true });
+    const data = parser.parse(xml);
+
+    // Un flux avec un seul article renvoie un objet au lieu d'un tableau
+    const rawItems = data?.rss?.channel?.item ?? [];
+    const items: RssItem[] = Array.isArray(rawItems) ? rawItems : [rawItems];
+
+    return items.map((item) => ({
+      title: cleanHtml(String(item.title ?? '')),
+      excerpt: cleanHtml(String(item.description ?? '')).substring(0, 200) + '...',
+      link: String(item.link ?? ''),
+      pubDate: item.pubDate ?? new Date().toISOString(),
     }));
   } catch (error) {
     console.error('Error fetching RSS:', error);
