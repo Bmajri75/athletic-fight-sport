@@ -11,6 +11,7 @@
 //     Stripe le renvoie plusieurs fois.
 import { NextResponse } from 'next/server'
 import type Stripe from 'stripe'
+import { loadBooking as loadFullBooking, sendBalancePaidEmails, sendBookingConfirmedEmails } from '@/lib/email/booking-emails'
 import { getStripe } from '@/lib/stripe'
 import { getSupabaseAdmin } from '@/lib/supabase/admin'
 
@@ -124,7 +125,15 @@ async function onCompleted(session: Stripe.Checkout.Session) {
 
   const { error } = await getSupabaseAdmin().from('bookings').update(update).eq('id', booking.id)
   if (error) throw error
-  // Étape 6 : envoi de l'e-mail de confirmation + notification à l'association ici.
+
+  // E-mails : un échec ne doit PAS annuler la confirmation du paiement
+  // (la tâche quotidienne réessaiera les e-mails non envoyés).
+  try {
+    const full = await loadFullBooking(booking.id)
+    if (full) await (isBalance ? sendBalancePaidEmails(full) : sendBookingConfirmedEmails(full))
+  } catch (err) {
+    console.error('[webhook] envoi des e-mails impossible (sera réessayé) :', err)
+  }
 }
 
 // Paiement abandonné ou refusé : la place bloquée est libérée

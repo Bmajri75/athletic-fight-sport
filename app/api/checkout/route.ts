@@ -21,13 +21,23 @@ import {
 import { getStripe } from '@/lib/stripe'
 import { getSupabaseAdmin } from '@/lib/supabase/admin'
 
+// Texte simple : pas de caractères de contrôle (retours à la ligne, etc.)
+// qui pourraient perturber les e-mails envoyés à partir de ces champs.
+const plain = (max: number) =>
+  z
+    .string()
+    .trim()
+    .min(1)
+    .max(max)
+    .regex(/^[^\u0000-\u001f\u007f]+$/)
+
 // Ce que le formulaire a le droit d'envoyer (tout le reste est ignoré)
 const bodySchema = z.object({
   stageSlug: z.string().min(1).max(100),
   formule: z.enum(['pack', 'entrainement_seul']),
   locale: z.enum(locales),
-  firstName: z.string().trim().min(1).max(80),
-  lastName: z.string().trim().min(1).max(80),
+  firstName: plain(80),
+  lastName: plain(80),
   email: z.email().max(200),
   phone: z.string().trim().regex(/^[+0-9 ().-]{6,30}$/),
   level: z.enum(['beginner', 'intermediate', 'advanced']),

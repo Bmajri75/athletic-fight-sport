@@ -25,12 +25,12 @@ export function bookingAllowed(stage: Stage): boolean {
 }
 
 // 'AAAA-MM-JJ' du jour, en UTC
-function todayIso(): string {
+export function todayIso(): string {
   return new Date().toISOString().slice(0, 10)
 }
 
 // '2027-04-10' moins 30 jours -> '2027-03-11'
-function minusDays(iso: string, days: number): string {
+export function minusDays(iso: string, days: number): string {
   const d = new Date(`${iso}T00:00:00Z`)
   d.setUTCDate(d.getUTCDate() - days)
   return d.toISOString().slice(0, 10)

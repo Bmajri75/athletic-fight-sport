@@ -19,7 +19,7 @@ export function formatPrice(cents: number, currency: string, locale: Locale): st
 }
 
 // '2027-04-10' -> "10 avril 2027". timeZone UTC : la date ne "glisse" pas d'un jour.
-function formatDate(iso: string, locale: Locale): string {
+export function formatDate(iso: string, locale: Locale): string {
   return new Intl.DateTimeFormat(dateLocale[locale], {
     day: 'numeric',
     month: 'long',
