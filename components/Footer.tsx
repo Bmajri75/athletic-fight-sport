@@ -1,8 +1,10 @@
 // components/Footer.tsx
 import Link from 'next/link'
 import { site } from '@/config/site'
+import type { Locale } from '@/lib/i18n/config'
+import type { Messages } from '@/messages/fr'
 
-export default function Footer() {
+export default function Footer({ locale, t }: { locale: Locale; t: Messages }) {
   const { contact } = site
   const hasContact = contact.email || contact.instagram || contact.youtube
 
@@ -17,23 +19,22 @@ export default function Footer() {
               <span className="text-blue-500">Fight Sports</span>
             </h3>
             <p className="text-gray-400 text-sm">
-              Association de sports de combat ({site.disciplines.join(', ')}) fondée en{' '}
-              {site.facts.foundedYear}, ouverte à toutes et à tous.
+              {t.footer.about(site.disciplines.join(', '), site.facts.foundedYear)}
             </p>
           </div>
 
           {/* Colonne 2 : Navigation (pages existantes uniquement) */}
           <div>
-            <h4 className="text-white font-semibold mb-4">Navigation</h4>
+            <h4 className="text-white font-semibold mb-4">{t.footer.navigation}</h4>
             <ul className="space-y-2">
               <li>
-                <Link href="/actualites" className="text-gray-400 hover:text-yellow-500 transition text-sm">
-                  Actualités
+                <Link href={`/${locale}/actualites`} className="text-gray-400 hover:text-yellow-500 transition text-sm">
+                  {t.nav.news}
                 </Link>
               </li>
               <li>
-                <Link href="/articles" className="text-gray-400 hover:text-red-500 transition text-sm">
-                  Articles
+                <Link href={`/${locale}/articles`} className="text-gray-400 hover:text-red-500 transition text-sm">
+                  {t.nav.articles}
                 </Link>
               </li>
             </ul>
@@ -42,7 +43,7 @@ export default function Footer() {
           {/* Colonne 3 : Contact (affiché seulement si renseigné dans config/site.ts) */}
           {hasContact && (
             <div>
-              <h4 className="text-white font-semibold mb-4">Contact</h4>
+              <h4 className="text-white font-semibold mb-4">{t.footer.contact}</h4>
               <ul className="space-y-2 text-sm text-gray-400">
                 {contact.email && (
                   <li>
@@ -78,7 +79,7 @@ export default function Footer() {
         {/* Copyright (les liens légaux reviendront à l'étape 7, quand les pages existeront) */}
         <div className="border-t border-gray-800 pt-8">
           <p className="text-gray-500 text-sm text-center md:text-left">
-            © {new Date().getFullYear()} {site.name} ({site.shortName}). Tous droits réservés.
+            © {new Date().getFullYear()} {site.name} ({site.shortName}). {t.footer.rights}
           </p>
         </div>
       </div>

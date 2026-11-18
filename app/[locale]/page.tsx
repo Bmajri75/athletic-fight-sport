@@ -1,25 +1,20 @@
-// app/page.tsx
+// app/[locale]/page.tsx
 import Link from 'next/link'
+import { notFound } from 'next/navigation'
 import { site } from '@/config/site'
+import { isLocale } from '@/lib/i18n/config'
+import { getDictionary, joinList } from '@/lib/i18n/dictionary'
 
-export default function HomePage() {
+export default async function HomePage({ params }: PageProps<'/[locale]'>) {
+  const { locale } = await params
+  if (!isLocale(locale)) notFound()
+  const t = getDictionary(locale)
+
   // Faits réels de l'association, lus depuis config/site.ts
   const facts = [
-    {
-      value: String(site.facts.foundedYear),
-      label: 'Année de création de l’association',
-      color: 'text-red-500',
-    },
-    {
-      value: 'Pour tous',
-      label: 'Ouverte à toutes et à tous, quel que soit le niveau',
-      color: 'text-blue-500',
-    },
-    {
-      value: site.facts.instructorDiploma,
-      label: 'Instructeur diplômé d’État',
-      color: 'text-yellow-500',
-    },
+    { value: String(site.facts.foundedYear), label: t.home.facts.foundedLabel, color: 'text-red-500' },
+    { value: t.home.facts.openValue, label: t.home.facts.openLabel, color: 'text-blue-500' },
+    { value: site.facts.instructorDiploma, label: t.home.facts.diplomaLabel, color: 'text-yellow-500' },
   ]
 
   return (
@@ -30,29 +25,25 @@ export default function HomePage() {
           <span className="text-blue-500">Fight Sports</span>
         </h1>
 
-        <p className="text-xl text-gray-400 mb-6">
-          Association de sports de combat fondée en {site.facts.foundedYear} 🥊
-        </p>
+        <p className="text-xl text-gray-400 mb-6">{t.home.subtitle(site.facts.foundedYear)}</p>
 
         <p className="text-gray-500 mb-8 max-w-2xl mx-auto">
-          {site.disciplines.join(', ').replace(/, ([^,]*)$/, ' et $1')} : des
-          entraînements encadrés par un instructeur diplômé, ouverts aux
-          débutants comme aux confirmés.
+          {t.home.intro(joinList(site.disciplines, t.home.and))}
         </p>
 
         {/* Boutons : uniquement vers des pages qui existent */}
         <div className="flex gap-4 justify-center flex-wrap">
           <Link
-            href="/articles"
+            href={`/${locale}/articles`}
             className="bg-red-500 hover:bg-red-600 text-white font-semibold px-6 py-3 rounded-lg transition"
           >
-            Derniers articles
+            {t.home.ctaArticles}
           </Link>
           <Link
-            href="/actualites"
+            href={`/${locale}/actualites`}
             className="bg-gray-800 hover:bg-gray-700 text-white font-semibold px-6 py-3 rounded-lg border border-gray-700 transition"
           >
-            Actualités
+            {t.home.ctaNews}
           </Link>
         </div>
 
