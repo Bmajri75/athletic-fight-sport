@@ -182,6 +182,11 @@ export default async function StagePage({ params, searchParams }: PageProps<'/[l
             </div>
           ))}
 
+          {/* Séjour réservé aux adhérents (cadre associatif) */}
+          <p className="text-sm text-blue-300 bg-gray-800 border border-blue-500/40 rounded-lg px-4 py-3">
+            🤝 {t.membersOnly}
+          </p>
+
           {/* Réservation : formulaire si possible, sinon bouton désactivé */}
           {canBook ? (
             <div>

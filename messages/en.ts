@@ -53,10 +53,12 @@ const en: Messages = {
   stages: {
     listTitle: 'Our training camps abroad',
     listIntro:
-      'One-week MMA, BJJ and Muay Thai camps, coached by our certified instructor, with accommodation and meals.',
+      'One-week MMA, BJJ and Muay Thai sports stays, organised by the association for its members and coached by our certified instructor, with accommodation and meals.',
     listEmpty: 'No camps scheduled at the moment.',
     metaListDescription:
-      'MMA, BJJ and Muay Thai training camps abroad by Athletic Fight Sports: training, accommodation, meals and transfers.',
+      'MMA, BJJ and Muay Thai sports stays abroad, organised by the Athletic Fight Sports association for its members: training, accommodation, meals and transfers.',
+    membersOnly:
+      'Stay reserved for members of the association: you become a member when booking, membership is included in the price.',
     seeDetails: 'View camp',
     tbc: 'To be confirmed',
     datesLabel: 'Dates',
@@ -96,6 +98,8 @@ const en: Messages = {
     discipline: 'Main discipline',
     allDisciplines: 'All',
     adult: 'I confirm I am 18 or older.',
+    membership:
+      'I am a member of the Athletic Fight Sports association, or I become one by booking (membership included in the price of the stay).',
     cgvBefore: 'I have read and accept the ',
     cgvLink: 'terms and conditions of sale',
     cgvAfter: ', including what is not included in the price.',

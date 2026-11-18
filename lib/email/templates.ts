@@ -111,6 +111,7 @@ export function confirmationEmail(stage: Stage, b: BookingRecord): Email {
     `${fr ? 'Stage' : 'Camp'} : ${tr(stage.title, l)}`,
     `${fr ? 'Dates' : 'Dates'} : ${datesText(stage, l)}`,
     `${fr ? 'Formule' : 'Package'} : ${formuleName(stage, b)}`,
+    fr ? 'Adhésion à l’association : comprise' : 'Association membership: included',
     `${fr ? 'Prix total' : 'Total price'} : ${money(b.price_cents, stage, l)}`,
     `${fr ? 'Déjà payé' : 'Paid'} : ${money(b.amount_paid_cents, stage, l)}`,
     ...(remaining > 0 ? [`${fr ? 'Reste à payer' : 'Balance due'} : ${money(remaining, stage, l)}`] : []),
@@ -239,6 +240,7 @@ ${list([
   `Formule : ${formuleName(stage, { ...b, locale: 'fr' })}`,
   `Payé : ${money(b.amount_paid_cents, stage, 'fr')} sur ${money(b.price_cents, stage, 'fr')}`,
   `Langue du client : ${b.locale}`,
+  'Adhésion : acceptée à la réservation → à inscrire au registre des adhérents si nouveau membre',
   `Places restantes : ${seatsLeft ?? 'inconnu'} / ${stage.capacity}`,
 ])}
 <p style="color:#6b7280;font-size:13px">Réservation ${esc(b.id)}</p>`

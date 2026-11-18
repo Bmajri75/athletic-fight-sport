@@ -54,10 +54,12 @@ const fr = {
   stages: {
     listTitle: 'Nos stages à l’étranger',
     listIntro:
-      'Des stages de MMA, BJJ et Muay Thaï d’une semaine, encadrés par notre instructeur diplômé, avec hébergement et repas.',
+      'Des séjours sportifs de MMA, BJJ et Muay Thaï d’une semaine, organisés par l’association pour ses adhérents et encadrés par notre instructeur diplômé, avec hébergement et repas.',
     listEmpty: 'Aucun stage programmé pour le moment.',
     metaListDescription:
-      'Stages de MMA, BJJ et Muay Thaï à l’étranger organisés par Athletic Fight Sports : entraînements, hébergement, repas et transferts.',
+      'Séjours sportifs de MMA, BJJ et Muay Thaï à l’étranger organisés par l’association Athletic Fight Sports pour ses adhérents : entraînements, hébergement, repas et transferts.',
+    membersOnly:
+      'Séjour réservé aux adhérents de l’association : vous adhérez en réservant, l’adhésion est comprise dans le prix.',
     seeDetails: 'Voir le stage',
     tbc: 'À confirmer',
     datesLabel: 'Dates',
@@ -97,6 +99,8 @@ const fr = {
     discipline: 'Discipline principale',
     allDisciplines: 'Toutes',
     adult: 'Je certifie avoir 18 ans ou plus.',
+    membership:
+      'Je suis adhérent(e) de l’association Athletic Fight Sports, ou j’y adhère en réservant (adhésion comprise dans le prix du séjour).',
     cgvBefore: 'J’ai lu et j’accepte les ',
     cgvLink: 'conditions générales de vente',
     cgvAfter: ', y compris ce qui n’est pas compris dans le prix.',

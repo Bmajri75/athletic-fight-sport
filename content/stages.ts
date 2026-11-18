@@ -14,9 +14,11 @@
 
 export type Text = { fr: string; en: string }
 
-// "pack" = tout compris (entraînements + hébergement + repas + transferts)
-// "entrainement_seul" = uniquement les entraînements (option prévue pour le
-// cas où le pack tomberait sous le régime des voyages à forfait)
+// Le stage est un SÉJOUR SPORTIF organisé par l'association pour ses adhérents
+// (ce n'est pas une prestation d'agence de voyage).
+// "pack" = séjour sportif complet (entraînements + hébergement + repas + transferts)
+// "entrainement_seul" = uniquement les entraînements (option de repli si le
+// séjour complet devait relever du régime des voyages à forfait)
 export type FormuleId = 'pack' | 'entrainement_seul'
 
 export interface Formule {
@@ -69,8 +71,8 @@ export const stages: Stage[] = [
       en: 'MMA, BJJ & Muay Thai Camp in Tunisia',
     },
     summary: {
-      fr: 'Une semaine d’entraînement intensif au soleil, encadrée par un instructeur diplômé BPJEPS : deux séances par jour, hébergement, repas et transferts aéroport compris.',
-      en: 'A week of intensive training in the sun, coached by a state-certified (BPJEPS) instructor: two sessions a day, with accommodation, meals and airport transfers included.',
+      fr: 'Un séjour sportif d’une semaine organisé par l’association pour ses adhérents : entraînement intensif encadré par un instructeur diplômé BPJEPS, deux séances par jour, hébergement, repas et transferts aéroport compris.',
+      en: 'A one-week sports stay organised by the association for its members: intensive training coached by a state-certified (BPJEPS) instructor, two sessions a day, with accommodation, meals and airport transfers included.',
     },
     country: { fr: 'Tunisie', en: 'Tunisia' },
     location: null, // [À CONFIRMER] ex. { fr: 'Hammamet', en: 'Hammamet' }
@@ -87,7 +89,7 @@ export const stages: Stage[] = [
         id: 'pack',
         enabled: true,
         priceCents: 60000, // 600 € par personne
-        name: { fr: 'Pack tout compris', en: 'All-inclusive package' },
+        name: { fr: 'Séjour sportif complet', en: 'Full sports stay' },
         included: [
           { fr: 'Tous les entraînements (MMA, BJJ, Muay Thaï)', en: 'All training sessions (MMA, BJJ, Muay Thai)' },
           { fr: 'Hébergement', en: 'Accommodation' },
@@ -174,6 +176,13 @@ export const stages: Stage[] = [
     ],
 
     faq: [
+      {
+        question: { fr: 'Faut-il être adhérent de l’association ?', en: 'Do I need to be a member of the association?' },
+        answer: {
+          fr: 'Oui : ce séjour sportif est organisé par l’association pour ses adhérents. Si vous ne l’êtes pas encore, vous adhérez au moment de la réservation ; l’adhésion est comprise dans le prix.',
+          en: 'Yes: this sports stay is organised by the association for its members. If you are not a member yet, you join when booking; membership is included in the price.',
+        },
+      },
       {
         question: { fr: 'Faut-il déjà pratiquer un sport de combat ?', en: 'Do I need combat sports experience?' },
         answer: {

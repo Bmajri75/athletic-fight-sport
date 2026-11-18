@@ -43,6 +43,7 @@ const bodySchema = z.object({
   level: z.enum(['beginner', 'intermediate', 'advanced']),
   discipline: z.string().min(1).max(40),
   adult: z.literal(true), // case « J'ai 18 ans ou plus »
+  membership: z.literal(true), // case « Je suis / deviens adhérent(e) » (séjour réservé aux adhérents)
   cgvAccepted: z.literal(true), // case « J'accepte les CGV »
 })
 
@@ -85,6 +86,7 @@ export async function POST(request: Request) {
     p_level: body.level,
     p_discipline: body.discipline,
     p_adult_confirmed: body.adult,
+    p_membership_accepted: body.membership,
     p_cgv_version: CGV_VERSION,
     p_price_cents: plan.priceCents,
     p_first_payment_cents: plan.firstPaymentCents,

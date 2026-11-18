@@ -53,6 +53,7 @@ export default function BookingForm({ locale, stageSlug, formules, disciplines }
       level: data.get('level'),
       discipline: data.get('discipline'),
       adult: data.get('adult') === 'on',
+      membership: data.get('membership') === 'on',
       cgvAccepted: data.get('cgv') === 'on',
     }
 
@@ -145,6 +146,10 @@ export default function BookingForm({ locale, stageSlug, formules, disciplines }
       <label className="flex items-start gap-2 text-sm">
         <input type="checkbox" name="adult" required className="mt-1" />
         <span>{t.adult}</span>
+      </label>
+      <label className="flex items-start gap-2 text-sm">
+        <input type="checkbox" name="membership" required className="mt-1" />
+        <span>{t.membership}</span>
       </label>
       <label className="flex items-start gap-2 text-sm">
         <input type="checkbox" name="cgv" required className="mt-1" />

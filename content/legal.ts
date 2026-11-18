@@ -17,7 +17,7 @@ import type { Locale } from '@/lib/i18n/config'
 
 // Version des CGV, enregistrée avec chaque réservation.
 // À CHANGER à chaque modification des CGV (ex. '2027-01').
-export const CGV_VERSION = 'brouillon-2026-11'
+export const CGV_VERSION = 'brouillon-2026-11-v2'
 export const LEGAL_UPDATED = '2026-11-18'
 
 export type LegalKey = 'mentions' | 'cgv' | 'privacy'
@@ -99,22 +99,23 @@ const mentionsEn: LegalDoc = {
 // ─── Conditions générales de vente ──────────────────────────────────────────
 
 const cgvFr: LegalDoc = {
-  title: 'Conditions générales de vente – Stages',
-  intro: `Version ${CGV_VERSION}. Ces conditions s’appliquent à toute réservation d’un stage sur ce site. En réservant, le participant déclare les avoir lues et acceptées.`,
+  title: 'Conditions générales de vente – Séjours sportifs',
+  intro: `Version ${CGV_VERSION}. Ces conditions s’appliquent à toute réservation, sur ce site, d’un séjour sportif (« stage ») organisé par l’association pour ses adhérents. En réservant, le participant déclare les avoir lues et acceptées.`,
   sections: [
     {
-      title: '1. Organisateur',
+      title: '1. Organisateur et cadre associatif',
       body: [
-        'Les stages sont organisés par :',
+        'Les séjours sportifs sont organisés par :',
         ...identityFr,
-        '[À VÉRIFIER : la vente d’un « pack » comprenant hébergement et transferts peut relever du régime des voyages à forfait (Code du tourisme, art. L211-1 et suivants), qui impose notamment une immatriculation auprès d’Atout France, une garantie financière et une assurance de responsabilité civile professionnelle. Statut de l’association à faire vérifier par un professionnel.]',
+        'Ils sont organisés par l’association dans le cadre de son objet sportif, à titre occasionnel et au seul profit de ses adhérents. L’association n’est pas une agence de voyage et ne vend pas de voyages au public.',
+        '[À VÉRIFIER : conditions de l’exception prévue pour les associations par le Code du tourisme (art. L211-18) — objet non touristique, séjours réservés aux adhérents, à titre occasionnel — et obligations qui restent applicables. À défaut : immatriculation Atout France, garantie financière et assurance de responsabilité civile professionnelle.]',
       ],
     },
     {
       title: '2. Contenu des stages',
       body: [
         'Le programme, les dates, le lieu, le prix et la liste précise de ce qui est compris et non compris figurent sur la page de chaque stage, au moment de la réservation. Ces informations font partie du contrat.',
-        'Formule « pack » : entraînements, hébergement, repas et transfert aéroport aller-retour, selon le détail affiché sur la page du stage.',
+        'Formule « séjour sportif complet » : entraînements, hébergement, repas et transfert aéroport aller-retour, selon le détail affiché sur la page du stage.',
         'Formule « entraînements seuls » (si proposée) : uniquement les séances d’entraînement.',
         'NE SONT PAS COMPRIS, sauf mention contraire sur la page du stage :',
         '• le billet de transport jusqu’à la destination (avion, bateau, train…) ;',
@@ -128,6 +129,7 @@ const cgvFr: LegalDoc = {
       title: '3. Conditions de participation',
       body: [
         '• Être âgé(e) de 18 ans ou plus à la date du stage.',
+        `• Être adhérent(e) de l’association. Si le participant n’est pas déjà membre, il adhère lors de la réservation (case à cocher) ; le coût de l’adhésion est compris dans le prix du séjour. ${todo('durée de l’adhésion (ex. saison sportive en cours) et montant de la cotisation compris dans le prix')}`,
         `• Niveau requis : indiqué sur la page du stage. ${todo('préciser si un niveau minimum est exigé')}`,
         `• ${todo('certificat médical de non contre-indication à la pratique des sports de combat : exigé ou non, et à quel moment le fournir')}`,
         '• Respecter les consignes de sécurité des encadrants. L’association peut exclure un participant dont le comportement met en danger les autres, sans remboursement.',
@@ -213,22 +215,23 @@ const cgvFr: LegalDoc = {
 }
 
 const cgvEn: LegalDoc = {
-  title: 'Terms and conditions of sale – Camps',
-  intro: `Version ${CGV_VERSION}. This English text is a translation provided for information: the French version prevails. These terms apply to any camp booking on this website; by booking, participants confirm they have read and accepted them.`,
+  title: 'Terms and conditions of sale – Sports stays',
+  intro: `Version ${CGV_VERSION}. This English text is a translation provided for information: the French version prevails. These terms apply to any booking on this website of a sports stay (“camp”) organised by the association for its members; by booking, participants confirm they have read and accepted them.`,
   sections: [
     {
-      title: '1. Organiser',
+      title: '1. Organiser and association framework',
       body: [
-        'Camps are organised by:',
+        'Sports stays are organised by:',
         ...identityEn,
-        '[À VÉRIFIER : package-travel regime (Code du tourisme L211-1 et suivants), Atout France registration, financial guarantee.]',
+        'They are organised by the association as part of its sporting purpose, occasionally and solely for its members. The association is not a travel agency and does not sell trips to the public.',
+        '[À VÉRIFIER : exception associative du Code du tourisme (art. L211-18), sinon immatriculation Atout France et garantie financière.]',
       ],
     },
     {
       title: '2. What the camp includes',
       body: [
         'The programme, dates, location, price and exact list of what is included and not included are shown on each camp page at the time of booking and form part of the contract.',
-        '“Package” option: training, accommodation, meals and return airport transfer, as detailed on the camp page.',
+        '“Full sports stay” option: training, accommodation, meals and return airport transfer, as detailed on the camp page.',
         '“Training only” option (if offered): training sessions only.',
         'NOT INCLUDED unless stated otherwise on the camp page:',
         '• your travel ticket to the destination (flight, ferry, train…);',
@@ -242,6 +245,7 @@ const cgvEn: LegalDoc = {
       title: '3. Who can take part',
       body: [
         '• Participants must be 18 or older on the camp dates.',
+        `• Participants must be members of the association. Non-members join when booking (checkbox); the membership fee is included in the price of the stay. ${todo('durée et montant de l’adhésion')}`,
         `• Required level: shown on the camp page. ${todo('niveau minimum')}`,
         `• ${todo('certificat médical : exigé ou non')}`,
         '• Participants must follow the coaches’ safety instructions. Anyone whose behaviour endangers others may be excluded without refund.',
@@ -330,7 +334,8 @@ const privacyFr: LegalDoc = {
     {
       title: 'Données collectées',
       body: [
-        'Lors d’une réservation : prénom, nom, e-mail, téléphone, niveau, discipline principale, confirmation d’avoir 18 ans ou plus, formule choisie, montants payés et historique de paiement.',
+        'Lors d’une réservation : prénom, nom, e-mail, téléphone, niveau, discipline principale, confirmation d’avoir 18 ans ou plus, adhésion à l’association, formule choisie, montants payés et historique de paiement.',
+        'Les participants qui adhèrent en réservant sont inscrits au registre des adhérents de l’association.',
         'Les données de carte bancaire sont saisies directement chez Stripe : l’association n’y a jamais accès.',
       ],
     },
@@ -387,7 +392,8 @@ const privacyEn: LegalDoc = {
     {
       title: 'Data we collect',
       body: [
-        'When you book: first name, last name, email, phone, level, main discipline, confirmation that you are 18 or older, chosen package, amounts paid and payment history.',
+        'When you book: first name, last name, email, phone, level, main discipline, confirmation that you are 18 or older, membership of the association, chosen package, amounts paid and payment history.',
+        'Participants who join when booking are added to the association’s register of members.',
         'Card details are entered directly with Stripe: the association never has access to them.',
       ],
     },
