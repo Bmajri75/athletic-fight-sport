@@ -1,18 +1,24 @@
 // app/[locale]/stages/page.tsx
 // Liste des stages publiés (données lues dans content/stages.ts)
-import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { activeFormules, getPublishedStages } from '@/content/stages'
 import { isLocale } from '@/lib/i18n/config'
 import { getDictionary } from '@/lib/i18n/dictionary'
 import { formatDateRange, formatPrice, tr } from '@/lib/stages/format'
+import { pageMetadata } from '@/lib/seo'
 
-export async function generateMetadata({ params }: PageProps<'/[locale]/stages'>): Promise<Metadata> {
+export async function generateMetadata({ params }: PageProps<'/[locale]/stages'>) {
   const { locale } = await params
   if (!isLocale(locale)) return {}
   const t = getDictionary(locale)
-  return { title: `${t.stages.listTitle} – Athletic Fight Sports`, description: t.stages.metaListDescription }
+  return pageMetadata({
+    locale,
+    path: '/stages',
+    title: t.stages.listTitle,
+    description: t.stages.metaListDescription,
+    defaultLocale: 'en', // public international : anglais par défaut
+  })
 }
 
 export default async function StagesPage({ params }: PageProps<'/[locale]/stages'>) {

@@ -9,6 +9,10 @@ const fr = {
     description:
       'Association de sports de combat fondée en 2019, ouverte à toutes et à tous : MMA, BJJ et Muay Thaï avec un instructeur diplômé BPJEPS.',
   },
+  metaPages: {
+    articles: 'Articles et conseils MMA, BJJ et Muay Thaï rédigés par Athletic Fight Sports.',
+    news: 'Actualités de l’association Athletic Fight Sports et de la planète MMA.',
+  },
   nav: {
     stages: 'Stages',
     news: 'Actualités',

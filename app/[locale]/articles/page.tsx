@@ -3,6 +3,14 @@ import { notFound } from 'next/navigation'
 import { supabase } from '@/lib/supabase/client'
 import { dateLocale, isLocale } from '@/lib/i18n/config'
 import { getDictionary } from '@/lib/i18n/dictionary'
+import { pageMetadata } from '@/lib/seo'
+
+export async function generateMetadata({ params }: PageProps<'/[locale]/articles'>) {
+  const { locale } = await params
+  if (!isLocale(locale)) return {}
+  const t = getDictionary(locale)
+  return pageMetadata({ locale, path: '/articles', title: t.articles.title, description: t.metaPages.articles })
+}
 
 export default async function ArticlesPage({ params }: PageProps<'/[locale]/articles'>) {
   const { locale } = await params

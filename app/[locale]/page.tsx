@@ -4,6 +4,14 @@ import { notFound } from 'next/navigation'
 import { site } from '@/config/site'
 import { isLocale } from '@/lib/i18n/config'
 import { getDictionary, joinList } from '@/lib/i18n/dictionary'
+import { pageMetadata } from '@/lib/seo'
+
+export async function generateMetadata({ params }: PageProps<'/[locale]'>) {
+  const { locale } = await params
+  if (!isLocale(locale)) return {}
+  const t = getDictionary(locale)
+  return pageMetadata({ locale, path: '', ogTitle: t.meta.title, description: t.meta.description })
+}
 
 export default async function HomePage({ params }: PageProps<'/[locale]'>) {
   const { locale } = await params

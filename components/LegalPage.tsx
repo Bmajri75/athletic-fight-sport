@@ -8,6 +8,13 @@ import { LEGAL_UPDATED, legalDocs, type LegalKey } from '@/content/legal'
 import { isLocale, type Locale } from '@/lib/i18n/config'
 import { getDictionary } from '@/lib/i18n/dictionary'
 import { formatDate } from '@/lib/stages/format'
+import { pageMetadata } from '@/lib/seo'
+
+const legalPaths: Record<LegalKey, string> = {
+  mentions: '/mentions-legales',
+  cgv: '/cgv',
+  privacy: '/confidentialite',
+}
 
 // Découpe un texte pour surligner les passages entre crochets « [À …] »
 function Highlighted({ text }: { text: string }) {
@@ -30,11 +37,14 @@ function Highlighted({ text }: { text: string }) {
 export function legalMetadata(key: LegalKey, locale: string): Metadata {
   if (!isLocale(locale)) return {}
   const doc = legalDocs[key][locale]
-  return {
-    title: `${doc.title} – ${site.name}`,
+  return pageMetadata({
+    locale,
+    path: legalPaths[key],
+    title: doc.title,
+    description: doc.title,
     // Tant que le texte n'est pas relu, on évite qu'il soit indexé par Google
-    robots: site.legal.reviewed ? undefined : { index: false, follow: true },
-  }
+    noindex: !site.legal.reviewed,
+  })
 }
 
 export default function LegalPage({ docKey, locale }: { docKey: LegalKey; locale: string }) {

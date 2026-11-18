@@ -9,6 +9,8 @@ import Header from '@/components/Header'
 import Footer from '@/components/Footer'
 import { isLocale, locales } from '@/lib/i18n/config'
 import { getDictionary } from '@/lib/i18n/dictionary'
+import { getSiteUrl } from '@/lib/site-url'
+import { site } from '@/config/site'
 
 const inter = Inter({ subsets: ['latin'] })
 
@@ -22,7 +24,13 @@ export async function generateMetadata({ params }: LayoutProps<'/[locale]'>): Pr
   const { locale } = await params
   if (!isLocale(locale)) return {}
   const t = getDictionary(locale)
-  return { title: t.meta.title, description: t.meta.description }
+  return {
+    // Adresse du site : sert à construire les URL complètes (partage, sitemap…)
+    metadataBase: new URL(getSiteUrl()),
+    // Titre de chaque page = "<titre de la page> – Athletic Fight Sports"
+    title: { default: t.meta.title, template: `%s – ${site.name}` },
+    description: t.meta.description,
+  }
 }
 
 export default async function RootLayout({ children, params }: LayoutProps<'/[locale]'>) {

@@ -1,7 +1,6 @@
 // app/[locale]/stages/[slug]/page.tsx
 // Page détaillée d'un stage : infos clés, prix (avec compris / non compris
 // juste à côté), programme jour par jour, annulation, FAQ, bouton de réservation.
-import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import BookingForm, { type FormuleOption } from '@/components/BookingForm'
@@ -11,15 +10,23 @@ import { getDictionary } from '@/lib/i18n/dictionary'
 import { bookingAllowed, computePaymentPlan, getRemainingSeats } from '@/lib/stages/booking'
 import { formatDateRange, formatPrice, tr } from '@/lib/stages/format'
 import { isStripeTestMode } from '@/lib/stripe'
+import { pageMetadata } from '@/lib/seo'
+import StageJsonLd from '@/components/StageJsonLd'
 
 // Page générée à chaque visite : le nombre de places restantes doit être à jour.
 // (Plus de generateStaticParams ici pour la même raison.)
 
-export async function generateMetadata({ params }: PageProps<'/[locale]/stages/[slug]'>): Promise<Metadata> {
+export async function generateMetadata({ params }: PageProps<'/[locale]/stages/[slug]'>) {
   const { locale, slug } = await params
   const stage = getStage(slug)
   if (!isLocale(locale) || !stage) return {}
-  return { title: `${tr(stage.title, locale)} – Athletic Fight Sports`, description: tr(stage.summary, locale) }
+  return pageMetadata({
+    locale,
+    path: `/stages/${stage.slug}`,
+    title: tr(stage.title, locale),
+    description: tr(stage.summary, locale),
+    defaultLocale: 'en',
+  })
 }
 
 export default async function StagePage({ params, searchParams }: PageProps<'/[locale]/stages/[slug]'>) {
@@ -58,6 +65,7 @@ export default async function StagePage({ params, searchParams }: PageProps<'/[l
 
   return (
     <div className="container mx-auto px-6 py-12 max-w-6xl">
+      <StageJsonLd stage={stage} locale={locale} remaining={remaining} />
       <Link href={`/${locale}/stages`} className="text-sm text-gray-400 hover:text-white">
         {t.backToList}
       </Link>

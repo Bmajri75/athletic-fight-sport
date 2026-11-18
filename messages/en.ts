@@ -8,6 +8,10 @@ const en: Messages = {
     description:
       'Combat sports association founded in 2019 and open to everyone: MMA, BJJ and Muay Thai with a state-certified (BPJEPS) coach.',
   },
+  metaPages: {
+    articles: 'MMA, BJJ and Muay Thai articles and tips by Athletic Fight Sports.',
+    news: 'News from the Athletic Fight Sports association and the MMA world.',
+  },
   nav: {
     stages: 'Camps',
     news: 'News',

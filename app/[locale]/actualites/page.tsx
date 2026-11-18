@@ -4,6 +4,14 @@ import { supabase } from '@/lib/supabase/client'
 import { fetchRssArticles } from '@/lib/rss'
 import { dateLocale, isLocale } from '@/lib/i18n/config'
 import { getDictionary } from '@/lib/i18n/dictionary'
+import { pageMetadata } from '@/lib/seo'
+
+export async function generateMetadata({ params }: PageProps<'/[locale]/actualites'>) {
+  const { locale } = await params
+  if (!isLocale(locale)) return {}
+  const t = getDictionary(locale)
+  return pageMetadata({ locale, path: '/actualites', title: t.news.title, description: t.metaPages.news })
+}
 
 /**
  * Page Actualités : articles publiés dans Supabase + flux RSS de Sherdog.
