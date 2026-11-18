@@ -8,8 +8,8 @@ import Footer from '@/components/Footer'
 const inter = Inter({ subsets: ['latin'] })
 
 export const metadata: Metadata = {
-  title: 'Athletic Fight Sport - Techniques et Actualités',
-  description: 'Site d’entraînement en sports de combat. Techniques, actualités et conseils pour progresser.',
+  title: 'Athletic Fight Sports – Association de MMA, BJJ et Muay Thaï',
+  description: 'Association de sports de combat fondée en 2019, ouverte à toutes et à tous : MMA, BJJ et Muay Thaï avec un instructeur diplômé BPJEPS.',
 }
 
 

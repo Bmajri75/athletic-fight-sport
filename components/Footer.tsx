@@ -1,87 +1,86 @@
 // components/Footer.tsx
 import Link from 'next/link'
+import { site } from '@/config/site'
 
 export default function Footer() {
+  const { contact } = site
+  const hasContact = contact.email || contact.instagram || contact.youtube
+
   return (
     <footer className="bg-black border-t border-gray-800 mt-auto">
       <div className="container mx-auto px-6 py-12">
-        
-        {/* Contenu principal du footer */}
         <div className="grid md:grid-cols-3 gap-8 mb-8">
-          
           {/* Colonne 1 : À propos */}
           <div>
             <h3 className="text-xl font-bold mb-4">
-  <span className="text-red-500">Athletic</span> <span className="text-blue-500">Fight Sport</span>
-</h3>
-
+              <span className="text-red-500">Athletic</span>{' '}
+              <span className="text-blue-500">Fight Sports</span>
+            </h3>
             <p className="text-gray-400 text-sm">
-              Votre source d&apos;information pour progresser en MMA et BJJ. 
-              Techniques, actualités et conseils.
+              Association de sports de combat ({site.disciplines.join(', ')}) fondée en{' '}
+              {site.facts.foundedYear}, ouverte à toutes et à tous.
             </p>
           </div>
-          
-          {/* Colonne 2 : Navigation */}
+
+          {/* Colonne 2 : Navigation (pages existantes uniquement) */}
           <div>
             <h4 className="text-white font-semibold mb-4">Navigation</h4>
             <ul className="space-y-2">
               <li>
-                <Link href="/mma" className="text-gray-400 hover:text-red-500 transition text-sm">
-                  MMA
+                <Link href="/actualites" className="text-gray-400 hover:text-yellow-500 transition text-sm">
+                  Actualités
                 </Link>
               </li>
               <li>
-                <Link href="/bjj" className="text-gray-400 hover:text-blue-500 transition text-sm">
-                  BJJ
-                </Link>
-              </li>
-              <li>
-                <Link href="/competitions" className="text-gray-400 hover:text-yellow-500 transition text-sm">
-                  Compétitions
-                </Link>
-              </li>
-              <li>
-                <Link href="/debutants" className="text-gray-400 hover:text-green-500 transition text-sm">
-                  Guide débutants
+                <Link href="/articles" className="text-gray-400 hover:text-red-500 transition text-sm">
+                  Articles
                 </Link>
               </li>
             </ul>
           </div>
-          
-          {/* Colonne 3 : Contact */}
-          <div>
-            <h4 className="text-white font-semibold mb-4">Contact</h4>
-            <ul className="space-y-2 text-sm text-gray-400">
-              <li>📧 contact@mmablog.com</li>
-              <li>📱 Instagram : @mmablog</li>
-              <li>🎥 YouTube : MMA Blog</li>
-            </ul>
-          </div>
-          
-        </div>
-        
-        {/* Ligne de séparation */}
-        <div className="border-t border-gray-800 pt-8">
-          <div className="flex flex-col md:flex-row justify-between items-center gap-4">
-            
-            {/* Copyright */}
-            <p className="text-gray-500 text-sm">
-              © 2025 MMA & BJJ Blog. Tous droits réservés.
-            </p>
-            
-            {/* Liens légaux */}
-            <div className="flex gap-6 text-sm">
-              <Link href="/mentions-legales" className="text-gray-500 hover:text-white transition">
-                Mentions légales
-              </Link>
-              <Link href="/politique-confidentialite" className="text-gray-500 hover:text-white transition">
-                Politique de confidentialité
-              </Link>
+
+          {/* Colonne 3 : Contact (affiché seulement si renseigné dans config/site.ts) */}
+          {hasContact && (
+            <div>
+              <h4 className="text-white font-semibold mb-4">Contact</h4>
+              <ul className="space-y-2 text-sm text-gray-400">
+                {contact.email && (
+                  <li>
+                    📧 <a href={`mailto:${contact.email}`} className="hover:text-white">{contact.email}</a>
+                  </li>
+                )}
+                {contact.instagram && (
+                  <li>
+                    📱{' '}
+                    <a
+                      href={`https://instagram.com/${contact.instagram}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="hover:text-white"
+                    >
+                      Instagram : @{contact.instagram}
+                    </a>
+                  </li>
+                )}
+                {contact.youtube && (
+                  <li>
+                    🎥{' '}
+                    <a href={contact.youtube} target="_blank" rel="noopener noreferrer" className="hover:text-white">
+                      YouTube
+                    </a>
+                  </li>
+                )}
+              </ul>
             </div>
-            
-          </div>
+          )}
         </div>
-        
+
+        {/* Copyright (les liens légaux reviendront à l'étape 7, quand les pages existeront) */}
+        <div className="border-t border-gray-800 pt-8">
+          <p className="text-gray-500 text-sm text-center md:text-left">
+            © {new Date().getFullYear()} {site.name} ({site.shortName}). Tous droits réservés.
+          </p>
+        </div>
       </div>
     </footer>
   )
