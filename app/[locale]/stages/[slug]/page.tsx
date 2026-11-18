@@ -4,15 +4,16 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { activeFormules, depositCents, getPublishedStages, getStage } from '@/content/stages'
-import { isLocale, locales } from '@/lib/i18n/config'
+import BookingForm, { type FormuleOption } from '@/components/BookingForm'
+import { activeFormules, depositCents, getStage } from '@/content/stages'
+import { isLocale } from '@/lib/i18n/config'
 import { getDictionary } from '@/lib/i18n/dictionary'
+import { bookingAllowed, computePaymentPlan, getRemainingSeats } from '@/lib/stages/booking'
 import { formatDateRange, formatPrice, tr } from '@/lib/stages/format'
+import { isStripeTestMode } from '@/lib/stripe'
 
-// Pré-génère toutes les pages (fr + en) de chaque stage au moment du build
-export function generateStaticParams() {
-  return locales.flatMap((locale) => getPublishedStages().map((s) => ({ locale, slug: s.slug })))
-}
+// Page générée à chaque visite : le nombre de places restantes doit être à jour.
+// (Plus de generateStaticParams ici pour la même raison.)
 
 export async function generateMetadata({ params }: PageProps<'/[locale]/stages/[slug]'>): Promise<Metadata> {
   const { locale, slug } = await params
@@ -21,21 +22,31 @@ export async function generateMetadata({ params }: PageProps<'/[locale]/stages/[
   return { title: `${tr(stage.title, locale)} – Athletic Fight Sports`, description: tr(stage.summary, locale) }
 }
 
-export default async function StagePage({ params }: PageProps<'/[locale]/stages/[slug]'>) {
+export default async function StagePage({ params, searchParams }: PageProps<'/[locale]/stages/[slug]'>) {
   const { locale, slug } = await params
+  const { payment } = await searchParams
   if (!isLocale(locale)) notFound()
   const stage = getStage(slug)
   if (!stage) notFound()
-  const t = getDictionary(locale).stages
+  const dict = getDictionary(locale)
+  const t = dict.stages
 
   const dates = formatDateRange(stage.startDate, stage.endDate, locale)
   const formules = activeFormules(stage)
 
-  // Places restantes : pour l'instant = capacité totale.
-  // À l'étape 5, ce nombre viendra de la base de données (réservations payées).
-  const remaining = stage.capacity
-  const isFull = remaining <= 0
-  const canBook = stage.bookingOpen && !isFull && formules.some((f) => f.priceCents !== null)
+  // Réservations ouvertes ? Si oui, on lit les places restantes en base.
+  const open = bookingAllowed(stage)
+  const remaining = open ? await getRemainingSeats(stage) : null // null = inconnu
+  const isFull = remaining !== null && remaining <= 0
+
+  // Formules réservables, avec le montant à payer maintenant (calculé côté serveur)
+  const bookable: FormuleOption[] = formules.flatMap((f) => {
+    const plan = computePaymentPlan(stage, f.id)
+    if (!plan.ok) return []
+    return [{ id: f.id, name: tr(f.name, locale), firstPaymentLabel: formatPrice(plan.firstPaymentCents, stage.currency, locale) }]
+  })
+  const canBook = open && remaining !== null && !isFull && bookable.length > 0
+  const showTestBanner = open && isStripeTestMode()
 
   const facts = [
     { label: t.datesLabel, value: dates ?? t.tbc },
@@ -50,6 +61,17 @@ export default async function StagePage({ params }: PageProps<'/[locale]/stages/
       <Link href={`/${locale}/stages`} className="text-sm text-gray-400 hover:text-white">
         {t.backToList}
       </Link>
+
+      {showTestBanner && (
+        <p className="mt-4 bg-yellow-500 text-black text-sm font-semibold rounded-lg px-4 py-2">
+          {dict.booking.testBanner}
+        </p>
+      )}
+      {payment === 'cancelled' && (
+        <p role="status" className="mt-4 bg-gray-800 border border-orange-400 text-orange-300 text-sm rounded-lg px-4 py-3">
+          {dict.booking.cancelled}
+        </p>
+      )}
 
       {/* En-tête */}
       <header className="mt-6 mb-10">
@@ -152,17 +174,33 @@ export default async function StagePage({ params }: PageProps<'/[locale]/stages/
             </div>
           ))}
 
-          {/* Bouton de réservation (le paiement arrive à l'étape 5) */}
-          <div>
-            <button
-              type="button"
-              disabled={!canBook}
-              className="w-full bg-red-500 hover:bg-red-600 disabled:bg-gray-700 disabled:text-gray-400 disabled:cursor-not-allowed text-white font-semibold px-6 py-4 rounded-lg transition"
-            >
-              {isFull ? t.full : canBook ? t.book : t.bookingSoon}
-            </button>
-            {!canBook && !isFull && <p className="text-xs text-gray-400 mt-2">{t.bookingSoonText}</p>}
-          </div>
+          {/* Réservation : formulaire si possible, sinon bouton désactivé */}
+          {canBook ? (
+            <div>
+              <p className="text-sm font-semibold text-yellow-400 mb-2">{dict.booking.remaining(remaining)}</p>
+              <BookingForm
+                locale={locale}
+                stageSlug={stage.slug}
+                formules={bookable}
+                disciplines={stage.disciplines}
+              />
+            </div>
+          ) : (
+            <div>
+              <button
+                type="button"
+                disabled
+                className="w-full bg-gray-700 text-gray-400 cursor-not-allowed font-semibold px-6 py-4 rounded-lg"
+              >
+                {isFull ? t.full : t.bookingSoon}
+              </button>
+              {!isFull && (
+                <p className="text-xs text-gray-400 mt-2">
+                  {open && remaining === null ? dict.booking.seatsUnknown : t.bookingSoonText}
+                </p>
+              )}
+            </div>
+          )}
         </aside>
       </div>
     </div>
